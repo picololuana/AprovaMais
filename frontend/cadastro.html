@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro do Estudante — Aprova+</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+    <main class="login-container">
+        <div class="login-card">
+            <h1>Aprova<span>+</span></h1>
+            <p class="subtitulo">
+                Crie sua conta de estudante gratuita e comece a se preparar para o ENEM e vestibulares.
+            </p>
+
+            <div id="conteudoCadastro">
+                <h2>Cadastro de Estudante</h2>
+
+                <form id="cadastroForm">
+                    <div class="campo">
+                        <label for="nome">Nome Completo</label>
+                        <input
+                            type="text"
+                            id="nome"
+                            placeholder="Digite seu nome completo"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="email">E-mail</label>
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Digite seu e-mail"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="senha">Senha</label>
+                        <input
+                            type="password"
+                            id="senha"
+                            placeholder="Mínimo 6 caracteres"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="confirmarSenha">Confirmar Senha</label>
+                        <input
+                            type="password"
+                            id="confirmarSenha"
+                            placeholder="Digite a senha novamente"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo" id="campoObjetivo">
+                        <label for="objetivo">Objetivo Principal</label>
+                        <select id="objetivo" required>
+                            <option value="">Selecione seu objetivo</option>
+                            <option value="ENEM">ENEM</option>
+                            <option value="Vestibular">Vestibular</option>
+                            <option value="ENEM e Vestibular">ENEM e Vestibular</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" id="btnSubmit">
+                        Criar conta de estudante
+                    </button>
+
+                    <p id="mensagem"></p>
+                </form>
+
+                <p class="cadastro-link">
+                    Já possui uma conta?
+                    <a href="login.html?perfil=estudante">Entrar como estudante</a>
+                </p>
+
+                <p class="cadastro-link" style="margin-top: 8px; font-size: 13px;">
+                    É um monitor pedagógico?
+                    <a href="monitor-acesso.html">Acesse o portal do monitor</a>
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/cadastro.js"></script>
+    <script src="js/rolagem.js"></script>
+</body>
+</html>

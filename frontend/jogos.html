@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogos - Aprova+</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="js/guarda-estudante.js"></script>
+</head>
+
+<body>
+    <div class="dashboard">
+
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <strong>Aprova<span>+</span></strong>
+            </div>
+            <nav>
+                <a href="dashboard.html" class="menu-item"><i class="fa-solid fa-house"></i> Início</a>
+                <a href="estudar.html" class="menu-item"><i class="fa-solid fa-book-open"></i> Estudar</a>
+                <a href="diagnostico.html" class="menu-item"><i class="fa-solid fa-clipboard-check"></i> Diagnóstico</a>
+                <a href="desempenho.html" class="menu-item"><i class="fa-solid fa-chart-line"></i> Meu desempenho</a>
+                <a href="planejamento.html" class="menu-item"><i class="fa-solid fa-calendar-days"></i> Planejamento</a>
+                <a href="recomendacoes.html" class="menu-item"><i class="fa-solid fa-lightbulb"></i> Recomendações</a>
+                <a href="redacao.html" class="menu-item"><i class="fa-solid fa-pen-to-square"></i> Redação</a>
+                <a href="gamificacao.html" class="menu-item"><i class="fa-solid fa-bullseye"></i> Missões</a>
+                <a href="metodos-estudo.html" class="menu-item"><i class="fa-solid fa-brain"></i> Métodos de estudo</a>
+                <a href="jogos.html" class="menu-item ativo"><i class="fa-solid fa-gamepad"></i> Jogos</a>
+                <a href="banco-questoes.html" class="menu-item">
+                    <i class="fa-solid fa-database"></i>
+                    Banco de Questões
+                </a>
+                <a href="duvidas.html" class="menu-item"><i class="fa-solid fa-circle-question"></i> Dúvidas</a>
+            </nav>
+            <button id="btnSair" class="btn-sair">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>&nbsp; Sair
+            </button>
+        </aside>
+
+        <main class="conteudo-dashboard">
+            <header class="topo-dashboard">
+                <div></div>
+                <div class="usuario-topo">
+                    <div class="icone-usuario"><i class="fa-solid fa-user"></i></div>
+                    <span id="nomeTopo">Estudante</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+            </header>
+
+            <section class="dashboard-principal" style="flex-direction: column; gap: 28px;">
+
+                <div class="boas-vindas" style="margin-bottom: 0;">
+                    <div>
+                        <h1><i class="fa-solid fa-gamepad" style="color: var(--azul);"></i> Jogos educativos</h1>
+                        <p>Aprenda enquanto se diverte com jogos baseados nos conteúdos do ENEM.</p>
+                    </div>
+                </div>
+
+                <div class="grade-jogos">
+
+                    <!-- QUIZ RÁPIDO -->
+                    <a href="quiz.html" class="card-jogo">
+                        <div class="icone-jogo" style="background: linear-gradient(135deg, #0D47A1, #1565C0);">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <div class="info-jogo">
+                            <h3>Quiz Rápido</h3>
+                            <p>Responda questões reais do ENEM e vestibulares. Ganhe XP a cada acerto!</p>
+                            <span class="tag-jogo"><i class="fa-solid fa-star"></i> Ganha XP</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-right seta-jogo"></i>
+                    </a>
+
+                    <!-- MAIS JOGOS — EM BREVE -->
+                    <div class="card-jogo card-jogo-breve">
+                        <div class="icone-jogo" style="background: linear-gradient(135deg, #6F86A8, #95a5c0);">
+                            <i class="fa-solid fa-puzzle-piece"></i>
+                        </div>
+                        <div class="info-jogo">
+                            <h3>Mais jogos</h3>
+                            <p>Novos modos de jogo educativo chegam em breve. Continue estudando!</p>
+                            <span class="tag-jogo tag-breve"><i class="fa-solid fa-clock"></i> Em breve</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const usuarioSalvo = localStorage.getItem('usuario');
+        if (!usuarioSalvo) { window.location.href = 'login.html'; }
+        const u = JSON.parse(usuarioSalvo || '{}');
+        const el = document.getElementById('nomeTopo');
+        if (el && u.nome) el.textContent = u.nome;
+        document.getElementById('btnSair').addEventListener('click', () => {
+            localStorage.removeItem('usuario');
+            window.location.href = 'login.html';
+        });
+    </script>
+    <script src="js/rolagem.js"></script>
+</body>
+
+</html>

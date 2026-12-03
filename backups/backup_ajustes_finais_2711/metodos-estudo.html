@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Métodos de estudo - Aprova+</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="js/guarda-estudante.js"></script>
+</head>
+
+<body>
+    <div class="dashboard">
+
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <strong>Aprova<span>+</span></strong>
+            </div>
+            <nav>
+                <a href="dashboard.html" class="menu-item"><i class="fa-solid fa-house"></i> Início</a>
+                <a href="estudar.html" class="menu-item"><i class="fa-solid fa-book-open"></i> Estudar</a>
+                <a href="diagnostico.html" class="menu-item"><i class="fa-solid fa-clipboard-check"></i> Diagnóstico</a>
+                <a href="desempenho.html" class="menu-item"><i class="fa-solid fa-chart-line"></i> Meu desempenho</a>
+                <a href="planejamento.html" class="menu-item"><i class="fa-solid fa-calendar-days"></i> Planejamento</a>
+                <a href="recomendacoes.html" class="menu-item"><i class="fa-solid fa-lightbulb"></i> Recomendações</a>
+                <a href="redacao.html" class="menu-item"><i class="fa-solid fa-pen-to-square"></i> Redação</a>
+                <a href="gamificacao.html" class="menu-item"><i class="fa-solid fa-bullseye"></i> Missões</a>
+                <a href="metodos-estudo.html" class="menu-item ativo"><i class="fa-solid fa-brain"></i> Métodos de estudo</a>
+                <a href="jogos.html" class="menu-item"><i class="fa-solid fa-gamepad"></i> Jogos</a>
+                <a href="banco-questoes.html" class="menu-item">
+                    <i class="fa-solid fa-database"></i>
+                    Banco de Questões
+                </a>
+                <a href="duvidas.html" class="menu-item"><i class="fa-solid fa-circle-question"></i> Dúvidas</a>
+            </nav>
+            <button id="btnSair" class="btn-sair">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>&nbsp; Sair
+            </button>
+        </aside>
+
+        <main class="conteudo-dashboard">
+            <header class="topo-dashboard">
+                <div></div>
+                <div class="usuario-topo">
+                    <div class="icone-usuario"><i class="fa-solid fa-user"></i></div>
+                    <span id="nomeTopo">Estudante</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+            </header>
+
+            <section class="dashboard-principal" style="flex-direction: column; gap: 28px;">
+
+                <div class="boas-vindas" style="margin-bottom: 0;">
+                    <div>
+                        <h1><i class="fa-solid fa-brain" style="color: var(--azul);"></i> Métodos de estudo</h1>
+                        <p>Escolha a técnica mais adequada para o seu momento de aprendizado.</p>
+                    </div>
+                </div>
+
+                <div class="grade-metodos">
+
+                    <a href="flashcards.html" class="card-metodo">
+                        <div class="icone-metodo" style="background: linear-gradient(135deg, #0D47A1, #1565C0);">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <h3>Flashcards</h3>
+                        <p>Crie cartões de memória com frente e verso. O sistema agenda revisões no momento certo.</p>
+                        <span class="tag-metodo"><i class="fa-solid fa-repeat"></i> Revisão espaçada</span>
+                    </a>
+
+                    <a href="pomodoro.html" class="card-metodo">
+                        <div class="icone-metodo" style="background: linear-gradient(135deg, #c0392b, #e74c3c);">
+                            <i class="fa-solid fa-stopwatch"></i>
+                        </div>
+                        <h3>Pomodoro</h3>
+                        <p>Sessões de foco com pausas programadas. Registre seu tempo e ganhe XP a cada sessão.</p>
+                        <span class="tag-metodo"><i class="fa-solid fa-star"></i> Ganha XP</span>
+                    </a>
+
+                    <a href="mapa-mental.html" class="card-metodo">
+                        <div class="icone-metodo" style="background: linear-gradient(135deg, #27ae60, #2ecc71);">
+                            <i class="fa-solid fa-sitemap"></i>
+                        </div>
+                        <h3>Mapa Mental</h3>
+                        <p>Organize os conteúdos de forma hierárquica e visual. Facilite a memorização dos temas.</p>
+                        <span class="tag-metodo"><i class="fa-solid fa-diagram-project"></i> Organização visual</span>
+                    </a>
+
+                    <a href="flashcards.html?modo=revisao" class="card-metodo">
+                        <div class="icone-metodo" style="background: linear-gradient(135deg, #8e44ad, #9b59b6);">
+                            <i class="fa-solid fa-rotate"></i>
+                        </div>
+                        <h3>Revisão do dia</h3>
+                        <p>Veja os flashcards que precisam de revisão hoje. Baseado em repetição espaçada.</p>
+                        <span class="tag-metodo"><i class="fa-regular fa-calendar-check"></i> Hoje</span>
+                    </a>
+
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const usuarioSalvo = localStorage.getItem('usuario');
+        if (!usuarioSalvo) { window.location.href = 'login.html'; }
+        const u = JSON.parse(usuarioSalvo || '{}');
+        const el = document.getElementById('nomeTopo');
+        if (el && u.nome) el.textContent = u.nome;
+        document.getElementById('btnSair').addEventListener('click', () => {
+            localStorage.removeItem('usuario');
+            window.location.href = 'login.html';
+        });
+    </script>
+    <script src="js/rolagem.js"></script>
+</body>
+
+</html>

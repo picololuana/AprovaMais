@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco de Questões | Aprova+</title>
+    <meta name="description" content="Resolva questões de ENEM e vestibulares anteriores com filtros por disciplina, assunto, dificuldade, vestibular e ano.">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* =============================================
+           BANCO DE QUESTÕES — LAYOUT GERAL
+           ============================================= */
+        .pagina-banco {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+
+        .cabecalho-pagina {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .cabecalho-pagina h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--azul-escuro);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .cabecalho-pagina h1 i { color: var(--azul); }
+
+        .cabecalho-acoes {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-voltar {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--azul-claro);
+            color: var(--azul-escuro);
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+        .btn-voltar:hover { background: #d1e3ff; }
+
+        /* =============================================
+           PLACAR DA SESSÃO
+           ============================================= */
+        .placar-sessao {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .placar-item {
+            flex: 1;
+            min-width: 140px;
+            background: var(--branco);
+            border-radius: 14px;
+            padding: 18px 20px;
+            border: var(--borda-card);
+            box-shadow: var(--sombra-card);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .placar-icone {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .placar-icone.total { background: var(--azul-claro); color: var(--azul); }
+        .placar-icone.acertos { background: #ECFDF5; color: #059669; }
+        .placar-icone.erros { background: #FEF2F2; color: #DC2626; }
+        .placar-icone.precisao { background: #FFF5CC; color: #B38600; }
+
+        .placar-info small {
+            display: block;
+            font-size: 11px;
+            color: var(--cinza);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .placar-info strong {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--azul-escuro);
+        }
+
+        /* =============================================
+           FILTROS
+           ============================================= */
+        .filtros-container {
+            background: var(--branco);
+            border-radius: 16px;
+            padding: 22px 24px;
+            border: var(--borda-card);
+            box-shadow: var(--sombra-card);
+            margin-bottom: 24px;
+        }
+
+        .filtros-titulo {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--azul-escuro);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filtros-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .filtro-grupo {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .filtro-grupo label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--cinza);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .filtro-select,
+        .filtro-input {
+            padding: 9px 12px;
+            border: 1.5px solid var(--cinza-claro);
+            border-radius: 10px;
+            font-size: 13px;
+            font-family: 'Poppins', sans-serif;
+            color: var(--texto);
+            background: var(--branco);
+            transition: border-color 0.2s;
+            cursor: pointer;
+        }
+
+        .filtro-select:focus,
+        .filtro-input:focus {
+            outline: none;
+            border-color: var(--azul);
+        }
+
+        .filtros-acoes {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-filtrar {
+            padding: 10px 22px;
+            background: var(--azul);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s, transform 0.1s;
+        }
+        .btn-filtrar:hover { background: var(--azul-escuro); transform: translateY(-1px); }
+
+        .btn-limpar-filtros {
+            padding: 10px 18px;
+            background: transparent;
+            color: var(--cinza);
+            border: 1.5px solid var(--cinza-claro);
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-limpar-filtros:hover { border-color: var(--azul); color: var(--azul); }
+
+        .busca-container {
+            position: relative;
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .busca-container i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--cinza);
+            font-size: 13px;
+        }
+
+        .busca-input {
+            width: 100%;
+            padding: 10px 12px 10px 34px;
+            border: 1.5px solid var(--cinza-claro);
+            border-radius: 10px;
+            font-size: 13px;
+            font-family: 'Poppins', sans-serif;
+            color: var(--texto);
+            transition: border-color 0.2s;
+        }
+        .busca-input:focus { outline: none; border-color: var(--azul); }
+
+        /* =============================================
+           INFO DE RESULTADOS
+           ============================================= */
+        .info-resultados {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .info-resultados span {
+            font-size: 13px;
+            color: var(--cinza);
+        }
+
+        .info-resultados strong { color: var(--azul-escuro); }
+
+        .ordenacao-select {
+            padding: 7px 12px;
+            border: 1.5px solid var(--cinza-claro);
+            border-radius: 8px;
+            font-size: 12px;
+            font-family: 'Poppins', sans-serif;
+            color: var(--texto);
+            background: var(--branco);
+            cursor: pointer;
+        }
+
+        /* =============================================
+           LISTA DE QUESTÕES
+           ============================================= */
+        .lista-questoes {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .card-questao {
+            background: var(--branco);
+            border-radius: 16px;
+            border: var(--borda-card);
+            box-shadow: var(--sombra-card);
+            overflow: hidden;
+            transition: box-shadow 0.2s, transform 0.15s;
+        }
+
+        .card-questao:hover {
+            box-shadow: var(--sombra-card-hover);
+            transform: translateY(-1px);
+        }
+
+        .card-questao.respondida-correta { border-left: 4px solid #059669; }
+        .card-questao.respondida-errada { border-left: 4px solid #DC2626; }
+
+        .questao-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px 12px;
+            border-bottom: 1px solid var(--cinza-claro);
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .questao-tags {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .tag-disciplina { background: var(--azul-claro); color: var(--azul); }
+        .tag-assunto { background: var(--cinza-claro); color: var(--texto); }
+        .tag-facil { background: #ECFDF5; color: #059669; }
+        .tag-medio { background: #EFF6FF; color: #2563EB; }
+        .tag-dificil { background: #FEF2F2; color: #DC2626; }
+        .tag-vestibular { background: var(--amarelo-claro); color: #B38600; }
+
+        .questao-numero {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--cinza);
+        }
+
+        .questao-body {
+            padding: 20px;
+        }
+
+        .questao-enunciado {
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--texto);
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        /* =============================================
+           ALTERNATIVAS
+           ============================================= */
+        .alternativas {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .alternativa-btn {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 16px;
+            background: var(--cinza-fundo);
+            border: 1.5px solid var(--cinza-claro);
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: left;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            color: var(--texto);
+            transition: all 0.2s;
+            line-height: 1.5;
+            width: 100%;
+        }
+
+        .alternativa-btn:hover:not(:disabled) {
+            border-color: var(--azul);
+            background: var(--azul-claro);
+        }
+
+        .alternativa-letra {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--branco);
+            border: 1.5px solid var(--cinza-claro);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 2px;
+            transition: all 0.2s;
+        }
+
+        .alternativa-btn:hover:not(:disabled) .alternativa-letra {
+            background: var(--azul);
+            color: white;
+            border-color: var(--azul);
+        }
+
+        .alternativa-btn.correta {
+            background: #ECFDF5;
+            border-color: #059669;
+        }
+        .alternativa-btn.correta .alternativa-letra {
+            background: #059669;
+            color: white;
+            border-color: #059669;
+        }
+
+        .alternativa-btn.errada {
+            background: #FEF2F2;
+            border-color: #DC2626;
+        }
+        .alternativa-btn.errada .alternativa-letra {
+            background: #DC2626;
+            color: white;
+            border-color: #DC2626;
+        }
+
+        .alternativa-btn.gabarito-revelado {
+            background: #ECFDF5;
+            border-color: #059669;
+            opacity: 0.8;
+        }
+        .alternativa-btn.gabarito-revelado .alternativa-letra {
+            background: #059669;
+            color: white;
+            border-color: #059669;
+        }
+
+        .alternativa-btn:disabled { cursor: default; }
+
+        /* =============================================
+           FEEDBACK
+           ============================================= */
+        .feedback-questao {
+            margin-top: 16px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            display: none;
+            animation: feedbackSlide 0.3s ease;
+        }
+
+        @keyframes feedbackSlide {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feedback-questao.acerto {
+            background: #ECFDF5;
+            border: 1px solid #BBF7D0;
+            color: #059669;
+            display: block;
+        }
+
+        .feedback-questao.erro {
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            color: #DC2626;
+            display: block;
+        }
+
+        .feedback-titulo {
+            font-weight: 700;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .feedback-explicacao {
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(0,0,0,0.08);
+            color: var(--texto);
+        }
+
+        /* =============================================
+           PAGINAÇÃO
+           ============================================= */
+        .paginacao {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 28px;
+            flex-wrap: wrap;
+        }
+
+        .paginacao-btn {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1.5px solid var(--cinza-claro);
+            border-radius: 10px;
+            background: var(--branco);
+            color: var(--texto);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Poppins', sans-serif;
+        }
+        .paginacao-btn:hover:not(:disabled) {
+            border-color: var(--azul);
+            color: var(--azul);
+        }
+        .paginacao-btn.ativo {
+            background: var(--azul);
+            border-color: var(--azul);
+            color: white;
+        }
+        .paginacao-btn:disabled { opacity: 0.4; cursor: default; }
+
+        .paginacao-info {
+            font-size: 13px;
+            color: var(--cinza);
+            padding: 0 8px;
+        }
+
+        /* =============================================
+           EMPTY STATE
+           ============================================= */
+        .empty-state {
+            text-align: center;
+            padding: 60px 24px;
+            color: var(--cinza);
+        }
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.4;
+        }
+        .empty-state h3 {
+            font-size: 18px;
+            color: var(--azul-escuro);
+            margin-bottom: 8px;
+        }
+        .empty-state p { font-size: 14px; }
+
+        /* =============================================
+           LOADING
+           ============================================= */
+        .loading-state {
+            text-align: center;
+            padding: 60px 24px;
+        }
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--cinza-claro);
+            border-top-color: var(--azul);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 16px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* =============================================
+           CHIPS DE FILTROS ATIVOS
+           ============================================= */
+        .filtros-ativos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .chip-filtro {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--azul-claro);
+            color: var(--azul);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+
+        .chip-filtro button {
+            background: none;
+            border: none;
+            color: var(--azul);
+            cursor: pointer;
+            font-size: 11px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .pagina-banco { padding: 16px; }
+            .filtros-grid { grid-template-columns: 1fr 1fr; }
+            .placar-sessao { flex-direction: row; }
+            .placar-item { min-width: 100px; }
+        }
+        @media (max-width: 480px) {
+            .filtros-grid { grid-template-columns: 1fr; }
+            .placar-sessao { gap: 10px; }
+        }
+    </style>
+    <script src="js/guarda-estudante.js"></script>
+</head>
+<body>
+
+<main class="pagina-banco">
+
+    <!-- CABEÇALHO -->
+    <header class="cabecalho-pagina">
+        <h1>
+            <i class="fa-solid fa-database"></i>
+            Banco de Questões
+        </h1>
+        <div class="cabecalho-acoes">
+            <a href="dashboard.html" class="btn-voltar" id="btnVoltar">
+                <i class="fa-solid fa-arrow-left"></i>
+                Voltar
+            </a>
+        </div>
+    </header>
+
+    <!-- PLACAR DA SESSÃO -->
+    <div class="placar-sessao">
+        <div class="placar-item">
+            <div class="placar-icone total"><i class="fa-solid fa-list-ol"></i></div>
+            <div class="placar-info">
+                <small>Respondidas</small>
+                <strong id="placarTotal">0</strong>
+            </div>
+        </div>
+        <div class="placar-item">
+            <div class="placar-icone acertos"><i class="fa-solid fa-circle-check"></i></div>
+            <div class="placar-info">
+                <small>Acertos</small>
+                <strong id="placarAcertos">0</strong>
+            </div>
+        </div>
+        <div class="placar-item">
+            <div class="placar-icone erros"><i class="fa-solid fa-circle-xmark"></i></div>
+            <div class="placar-info">
+                <small>Erros</small>
+                <strong id="placarErros">0</strong>
+            </div>
+        </div>
+        <div class="placar-item">
+            <div class="placar-icone precisao"><i class="fa-solid fa-bullseye"></i></div>
+            <div class="placar-info">
+                <small>Precisão</small>
+                <strong id="placarPrecisao">—</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- FILTROS -->
+    <div class="filtros-container">
+        <div class="filtros-titulo">
+            <i class="fa-solid fa-filter"></i>
+            Filtros
+        </div>
+        <div class="filtros-grid">
+            <div class="filtro-grupo">
+                <label>Disciplina</label>
+                <select class="filtro-select" id="filtroDisciplina">
+                    <option value="">Todas</option>
+                </select>
+            </div>
+            <div class="filtro-grupo">
+                <label>Assunto</label>
+                <select class="filtro-select" id="filtroAssunto">
+                    <option value="">Todos</option>
+                </select>
+            </div>
+            <div class="filtro-grupo">
+                <label>Dificuldade</label>
+                <select class="filtro-select" id="filtroDificuldade">
+                    <option value="">Qualquer</option>
+                    <option value="facil">Fácil</option>
+                    <option value="medio">Médio</option>
+                    <option value="dificil">Difícil</option>
+                </select>
+            </div>
+            <div class="filtro-grupo">
+                <label>Vestibular</label>
+                <select class="filtro-select" id="filtroVestibular">
+                    <option value="">Todos</option>
+                </select>
+            </div>
+            <div class="filtro-grupo">
+                <label>Ano</label>
+                <select class="filtro-select" id="filtroAno">
+                    <option value="">Todos</option>
+                </select>
+            </div>
+            <div class="filtro-grupo">
+                <label>Questões/página</label>
+                <select class="filtro-select" id="filtroLimit">
+                    <option value="5">5</option>
+                    <option value="10" selected>10</option>
+                    <option value="20">20</option>
+                    <option value="50">50</option>
+                </select>
+            </div>
+        </div>
+        <div class="filtros-acoes">
+            <div class="busca-container">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" class="busca-input" id="filtroBusca" placeholder="Buscar no enunciado...">
+            </div>
+            <button class="btn-filtrar" id="btnFiltrar">
+                <i class="fa-solid fa-search"></i>
+                Filtrar
+            </button>
+            <button class="btn-limpar-filtros" id="btnLimparFiltros">
+                <i class="fa-solid fa-xmark"></i>
+                Limpar
+            </button>
+        </div>
+    </div>
+
+    <!-- CHIPS DE FILTROS ATIVOS -->
+    <div id="filtrosAtivos" class="filtros-ativos" style="display:none;"></div>
+
+    <!-- INFO DE RESULTADOS -->
+    <div class="info-resultados" id="infoResultados" style="display:none;">
+        <span>Mostrando <strong id="textoResultados">0 questões</strong></span>
+    </div>
+
+    <!-- LISTA DE QUESTÕES -->
+    <div id="containerQuestoes">
+        <div class="loading-state" id="loadingState">
+            <div class="spinner"></div>
+            <p style="color: var(--cinza); font-size: 14px;">Carregando questões...</p>
+        </div>
+    </div>
+
+    <!-- PAGINAÇÃO -->
+    <div class="paginacao" id="paginacao" style="display:none;"></div>
+
+</main>
+
+<script>
+// =============================================
+// BANCO DE QUESTÕES — banco-questoes.js
+// =============================================
+
+const API_BASE = 'http://localhost:3000/api/usuarios';
+
+// Estado
+let paginaAtual = 1;
+let totalPaginas = 1;
+let totalQuestoes = 0;
+let filtrosAtivos = {};
+let disciplinas = [];
+let assuntos = [];
+
+// Placar da sessão
+const placar = { total: 0, acertos: 0, erros: 0 };
+const questoesRespondidas = new Set();
+
+// =============================================
+// INICIALIZAÇÃO
+// =============================================
+document.addEventListener('DOMContentLoaded', async () => {
+    verificarSessao();
+    await carregarDisciplinasEAssuntos();
+    await carregarQuestoes();
+    configurarEventos();
+});
+
+function verificarSessao() {
+    const usuario = JSON.parse(localStorage.getItem('usuario') || '{}');
+    if (!usuario.id) {
+        window.location.href = 'login.html';
+    }
+}
+
+// =============================================
+// CARREGAR METADADOS (DISCIPLINAS / ASSUNTOS)
+// =============================================
+async function carregarDisciplinasEAssuntos() {
+    try {
+        const [resDisciplinas, resAssuntos] = await Promise.all([
+            fetch(`${API_BASE}/disciplinas`),
+            fetch(`${API_BASE}/banco-questoes?limit=1`)
+        ]);
+
+        const dataDisciplinas = await resDisciplinas.json();
+        disciplinas = dataDisciplinas.disciplinas || dataDisciplinas || [];
+
+        const dataBanco = await resAssuntos.json();
+        const { vestibulares = [], anos = [] } = dataBanco.filtros_disponiveis || {};
+
+        // Popular filtro disciplinas
+        const selDisciplina = document.getElementById('filtroDisciplina');
+        disciplinas.forEach(d => {
+            const opt = document.createElement('option');
+            opt.value = d.id;
+            opt.textContent = d.nome;
+            selDisciplina.appendChild(opt);
+        });
+
+        // Popular filtro vestibulares
+        const selVestibular = document.getElementById('filtroVestibular');
+        vestibulares.forEach(v => {
+            const opt = document.createElement('option');
+            opt.value = v;
+            opt.textContent = v;
+            selVestibular.appendChild(opt);
+        });
+
+        // Popular filtro anos
+        const selAno = document.getElementById('filtroAno');
+        anos.forEach(a => {
+            const opt = document.createElement('option');
+            opt.value = a;
+            opt.textContent = a;
+            selAno.appendChild(opt);
+        });
+    } catch (err) {
+        console.error('Erro ao carregar metadados:', err);
+    }
+}
+
+// =============================================
+// CARREGAR ASSUNTOS POR DISCIPLINA
+// =============================================
+async function carregarAssuntosPorDisciplina(disciplinaId) {
+    const sel = document.getElementById('filtroAssunto');
+    sel.innerHTML = '<option value="">Todos</option>';
+
+    if (!disciplinaId) return;
+
+    try {
+        const res = await fetch(`${API_BASE}/assuntos/${disciplinaId}`);
+        const data = await res.json();
+        const lista = data.assuntos || data || [];
+        lista.forEach(a => {
+            const opt = document.createElement('option');
+            opt.value = a.id;
+            opt.textContent = a.nome;
+            sel.appendChild(opt);
+        });
+    } catch (err) {
+        console.error('Erro ao carregar assuntos:', err);
+    }
+}
+
+// =============================================
+// CARREGAR QUESTÕES
+// =============================================
+async function carregarQuestoes(pagina = 1) {
+    paginaAtual = pagina;
+    mostrarLoading();
+
+    const params = new URLSearchParams({
+        page: pagina,
+        limit: document.getElementById('filtroLimit').value || 10
+    });
+
+    // Filtros ativos
+    const fd = document.getElementById('filtroDisciplina').value;
+    const fa = document.getElementById('filtroAssunto').value;
+    const fdif = document.getElementById('filtroDificuldade').value;
+    const fv = document.getElementById('filtroVestibular').value;
+    const fan = document.getElementById('filtroAno').value;
+    const fb = document.getElementById('filtroBusca').value.trim();
+
+    if (fa) params.set('assunto_id', fa);
+    else if (fd) params.set('disciplina_id', fd);
+    if (fdif) params.set('dificuldade', fdif);
+    if (fv) params.set('vestibular', fv);
+    if (fan) params.set('ano', fan);
+    if (fb) params.set('busca', fb);
+
+    try {
+        const res = await fetch(`${API_BASE}/banco-questoes?${params}`);
+        const data = await res.json();
+
+        if (!data.sucesso) throw new Error(data.mensagem);
+
+        totalQuestoes = data.total;
+        totalPaginas = data.total_paginas;
+
+        renderizarQuestoes(data.questoes);
+        renderizarPaginacao(pagina, totalPaginas);
+        atualizarInfoResultados(data.total, pagina, data.limit);
+        renderizarChipsFiltros(fd, fa, fdif, fv, fan, fb);
+
+    } catch (err) {
+        console.error('Erro ao carregar questões:', err);
+        mostrarErro('Não foi possível carregar as questões. Tente novamente.');
+    }
+}
+
+// =============================================
+// RENDERIZAR QUESTÕES
+// =============================================
+function renderizarQuestoes(questoes) {
+    const container = document.getElementById('containerQuestoes');
+
+    if (!questoes || questoes.length === 0) {
+        container.innerHTML = `
+            <div class="empty-state">
+                <i class="fa-solid fa-box-open"></i>
+                <h3>Nenhuma questão encontrada</h3>
+                <p>Tente ajustar os filtros para encontrar questões disponíveis.</p>
+            </div>`;
+        return;
+    }
+
+    const offsetVisual = (paginaAtual - 1) * Number(document.getElementById('filtroLimit').value || 10);
+    
+    container.innerHTML = `<div class="lista-questoes">${questoes.map((q, idx) => criarCardQuestao(q, offsetVisual + idx + 1)).join('')}</div>`;
+
+    // Adicionar event listeners nas alternativas
+    questoes.forEach(q => {
+        const btsAlt = document.querySelectorAll(`.alt-btn-${q.id}`);
+        btsAlt.forEach(btn => {
+            btn.addEventListener('click', () => responderQuestao(q.id, btn.dataset.letra));
+        });
+    });
+}
+
+function criarCardQuestao(q, numero) {
+    const tagDif = { facil: 'tag-facil', medio: 'tag-medio', dificil: 'tag-dificil' }[q.dificuldade] || 'tag-assunto';
+    const labelDif = { facil: 'Fácil', medio: 'Médio', dificil: 'Difícil' }[q.dificuldade] || q.dificuldade;
+    const iconeDif = { facil: 'fa-circle-up', medio: 'fa-circle', dificil: 'fa-circle-down' }[q.dificuldade] || 'fa-circle';
+
+    const alternativas = ['a', 'b', 'c', 'd', 'e'].map(letra => {
+        const texto = q[`alternativa_${letra}`];
+        if (!texto) return '';
+        return `
+            <button class="alternativa-btn alt-btn-${q.id}" data-letra="${letra.toUpperCase()}" id="alt-${q.id}-${letra}" type="button">
+                <div class="alternativa-letra">${letra.toUpperCase()}</div>
+                <span>${texto}</span>
+            </button>`;
+    }).join('');
+
+    return `
+        <article class="card-questao" id="card-questao-${q.id}" aria-label="Questão ${numero}">
+            <div class="questao-header">
+                <div class="questao-tags">
+                    <span class="tag tag-disciplina"><i class="fa-solid fa-book"></i> ${q.disciplina_nome}</span>
+                    <span class="tag tag-assunto">${q.assunto_nome}</span>
+                    <span class="tag ${tagDif}"><i class="fa-solid ${iconeDif}"></i> ${labelDif}</span>
+                    ${q.vestibular ? `<span class="tag tag-vestibular">${q.vestibular}${q.ano ? ' ' + q.ano : ''}</span>` : ''}
+                </div>
+                <span class="questao-numero">#${String(q.id).padStart(3, '0')}</span>
+            </div>
+            <div class="questao-body">
+                <p class="questao-enunciado">${q.enunciado}</p>
+                <div class="alternativas" id="alts-${q.id}">
+                    ${alternativas}
+                </div>
+                <div class="feedback-questao" id="feedback-${q.id}"></div>
+            </div>
+        </article>`;
+}
+
+// =============================================
+// RESPONDER QUESTÃO
+// =============================================
+async function responderQuestao(questaoId, letraSelecionada) {
+    if (questoesRespondidas.has(questaoId)) return;
+    questoesRespondidas.add(questaoId);
+
+    // Desabilitar todos os botões da questão
+    const bots = document.querySelectorAll(`.alt-btn-${questaoId}`);
+    bots.forEach(b => b.disabled = true);
+
+    try {
+        const res = await fetch(`${API_BASE}/banco-questoes/${questaoId}/resposta`);
+        const data = await res.json();
+
+        if (!data.sucesso) throw new Error(data.mensagem);
+
+        const respostaCorreta = data.resposta_correta;
+        const acertou = letraSelecionada === respostaCorreta;
+
+        // Destacar alternativas
+        bots.forEach(b => {
+            const letra = b.dataset.letra;
+            if (letra === respostaCorreta) {
+                b.classList.add('correta');
+            } else if (letra === letraSelecionada && !acertou) {
+                b.classList.add('errada');
+            }
+        });
+
+        // Atualizar card
+        const card = document.getElementById(`card-questao-${questaoId}`);
+        if (card) {
+            card.classList.add(acertou ? 'respondida-correta' : 'respondida-errada');
+        }
+
+        // Mostrar feedback
+        const feedbackEl = document.getElementById(`feedback-${questaoId}`);
+        if (feedbackEl) {
+            feedbackEl.className = `feedback-questao ${acertou ? 'acerto' : 'erro'}`;
+            feedbackEl.innerHTML = `
+                <div class="feedback-titulo">
+                    <i class="fa-solid ${acertou ? 'fa-circle-check' : 'fa-circle-xmark'}"></i>
+                    ${acertou ? 'Parabéns, você acertou!' : `Resposta incorreta. A correta era: <strong>${respostaCorreta}</strong>`}
+                </div>
+                ${data.explicacao ? `<div class="feedback-explicacao">${data.explicacao}</div>` : ''}
+            `;
+        }
+
+        // Atualizar placar
+        placar.total++;
+        if (acertou) placar.acertos++;
+        else placar.erros++;
+        atualizarPlacar();
+
+        // Registrar resposta no histórico do usuário
+        registrarRespostaUsuario(questaoId, letraSelecionada, acertou);
+
+    } catch (err) {
+        console.error('Erro ao verificar resposta:', err);
+        questoesRespondidas.delete(questaoId);
+        bots.forEach(b => b.disabled = false);
+    }
+}
+
+async function registrarRespostaUsuario(questaoId, alternativa, acertou) {
+    try {
+        const usuario = JSON.parse(localStorage.getItem('usuario') || '{}');
+        if (!usuario.id) return;
+        await fetch(`${API_BASE}/respostas`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                usuario_id: usuario.id,
+                questao_id: questaoId,
+                alternativa_selecionada: alternativa
+            })
+        });
+    } catch (_) {}
+}
+
+// =============================================
+// PLACAR
+// =============================================
+function atualizarPlacar() {
+    document.getElementById('placarTotal').textContent = placar.total;
+    document.getElementById('placarAcertos').textContent = placar.acertos;
+    document.getElementById('placarErros').textContent = placar.erros;
+    const precisao = placar.total > 0 ? Math.round((placar.acertos / placar.total) * 100) : null;
+    document.getElementById('placarPrecisao').textContent = precisao !== null ? `${precisao}%` : '—';
+}
+
+// =============================================
+// PAGINAÇÃO
+// =============================================
+function renderizarPaginacao(paginaAtual, totalPaginas) {
+    const container = document.getElementById('paginacao');
+    if (totalPaginas <= 1) {
+        container.style.display = 'none';
+        return;
+    }
+    container.style.display = 'flex';
+    container.innerHTML = '';
+
+    // Anterior
+    const btnAnterior = document.createElement('button');
+    btnAnterior.className = 'paginacao-btn';
+    btnAnterior.innerHTML = '<i class="fa-solid fa-chevron-left"></i>';
+    btnAnterior.disabled = paginaAtual === 1;
+    btnAnterior.addEventListener('click', () => carregarQuestoes(paginaAtual - 1));
+    container.appendChild(btnAnterior);
+
+    // Páginas
+    const range = gerarRangePaginas(paginaAtual, totalPaginas);
+    range.forEach(p => {
+        if (p === '...') {
+            const span = document.createElement('span');
+            span.className = 'paginacao-info';
+            span.textContent = '...';
+            container.appendChild(span);
+        } else {
+            const btn = document.createElement('button');
+            btn.className = `paginacao-btn${p === paginaAtual ? ' ativo' : ''}`;
+            btn.textContent = p;
+            btn.addEventListener('click', () => carregarQuestoes(p));
+            container.appendChild(btn);
+        }
+    });
+
+    // Próximo
+    const btnProximo = document.createElement('button');
+    btnProximo.className = 'paginacao-btn';
+    btnProximo.innerHTML = '<i class="fa-solid fa-chevron-right"></i>';
+    btnProximo.disabled = paginaAtual === totalPaginas;
+    btnProximo.addEventListener('click', () => carregarQuestoes(paginaAtual + 1));
+    container.appendChild(btnProximo);
+}
+
+function gerarRangePaginas(atual, total) {
+    if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+    const range = [1];
+    if (atual > 3) range.push('...');
+    for (let i = Math.max(2, atual - 1); i <= Math.min(total - 1, atual + 1); i++) range.push(i);
+    if (atual < total - 2) range.push('...');
+    range.push(total);
+    return range;
+}
+
+// =============================================
+// INFO RESULTADOS & CHIPS
+// =============================================
+function atualizarInfoResultados(total, pagina, limit) {
+    const infoEl = document.getElementById('infoResultados');
+    const textoEl = document.getElementById('textoResultados');
+    if (total === 0) { infoEl.style.display = 'none'; return; }
+    infoEl.style.display = 'flex';
+    const inicio = (pagina - 1) * limit + 1;
+    const fim = Math.min(pagina * limit, total);
+    textoEl.textContent = `${inicio}–${fim} de ${total} questão${total !== 1 ? 'ões' : ''}`;
+}
+
+function renderizarChipsFiltros(fd, fa, fdif, fv, fan, fb) {
+    const container = document.getElementById('filtrosAtivos');
+    const chips = [];
+
+    if (fd) {
+        const d = disciplinas.find(x => String(x.id) === String(fd));
+        if (d) chips.push({ label: d.nome, campo: 'disciplina' });
+    }
+    if (fdif) chips.push({ label: { facil: 'Fácil', medio: 'Médio', dificil: 'Difícil' }[fdif], campo: 'dificuldade' });
+    if (fv) chips.push({ label: fv, campo: 'vestibular' });
+    if (fan) chips.push({ label: fan, campo: 'ano' });
+    if (fb) chips.push({ label: `"${fb}"`, campo: 'busca' });
+
+    if (chips.length === 0) { container.style.display = 'none'; return; }
+    container.style.display = 'flex';
+    container.innerHTML = chips.map(c => `
+        <span class="chip-filtro">
+            ${c.label}
+            <button onclick="removerFiltro('${c.campo}')" title="Remover filtro">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </span>`).join('');
+}
+
+function removerFiltro(campo) {
+    const map = {
+        disciplina: 'filtroDisciplina',
+        dificuldade: 'filtroDificuldade',
+        vestibular: 'filtroVestibular',
+        ano: 'filtroAno',
+        busca: 'filtroBusca'
+    };
+    const el = document.getElementById(map[campo]);
+    if (el) {
+        if (el.tagName === 'INPUT') el.value = '';
+        else el.value = '';
+        if (campo === 'disciplina') {
+            document.getElementById('filtroAssunto').value = '';
+        }
+    }
+    carregarQuestoes(1);
+}
+
+// =============================================
+// EVENTOS
+// =============================================
+function configurarEventos() {
+    document.getElementById('btnFiltrar').addEventListener('click', () => carregarQuestoes(1));
+    document.getElementById('btnLimparFiltros').addEventListener('click', limparFiltros);
+    document.getElementById('filtroDisciplina').addEventListener('change', async (e) => {
+        await carregarAssuntosPorDisciplina(e.target.value);
+    });
+    document.getElementById('filtroBusca').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') carregarQuestoes(1);
+    });
+}
+
+function limparFiltros() {
+    ['filtroDisciplina', 'filtroAssunto', 'filtroDificuldade', 'filtroVestibular', 'filtroAno'].forEach(id => {
+        document.getElementById(id).value = '';
+    });
+    document.getElementById('filtroBusca').value = '';
+    carregarQuestoes(1);
+}
+
+// =============================================
+// LOADING / ERRO
+// =============================================
+function mostrarLoading() {
+    document.getElementById('containerQuestoes').innerHTML = `
+        <div class="loading-state">
+            <div class="spinner"></div>
+            <p style="color: var(--cinza); font-size: 14px;">Carregando questões...</p>
+        </div>`;
+    document.getElementById('paginacao').style.display = 'none';
+    document.getElementById('infoResultados').style.display = 'none';
+}
+
+function mostrarErro(msg) {
+    document.getElementById('containerQuestoes').innerHTML = `
+        <div class="empty-state">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <h3>Ops, algo deu errado</h3>
+            <p>${msg}</p>
+        </div>`;
+}
+</script>
+
+<script src="js/rolagem.js"></script>
+</body>
+</html>

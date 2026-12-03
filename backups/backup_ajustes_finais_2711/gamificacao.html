@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Missões - Aprova+</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="js/guarda-estudante.js"></script>
+</head>
+
+<body>
+    <div class="dashboard">
+
+        <!-- MENU LATERAL -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <strong>Aprova<span>+</span></strong>
+            </div>
+            <nav>
+                <a href="dashboard.html" class="menu-item">
+                    <i class="fa-solid fa-house"></i> Início
+                </a>
+                <a href="estudar.html" class="menu-item">
+                    <i class="fa-solid fa-book-open"></i> Estudar
+                </a>
+                <a href="diagnostico.html" class="menu-item">
+                    <i class="fa-solid fa-clipboard-check"></i> Diagnóstico
+                </a>
+                <a href="desempenho.html" class="menu-item">
+                    <i class="fa-solid fa-chart-line"></i> Meu desempenho
+                </a>
+                <a href="planejamento.html" class="menu-item">
+                    <i class="fa-solid fa-calendar-days"></i> Planejamento
+                </a>
+                <a href="recomendacoes.html" class="menu-item">
+                    <i class="fa-solid fa-lightbulb"></i> Recomendações
+                </a>
+                <a href="redacao.html" class="menu-item">
+                    <i class="fa-solid fa-pen-to-square"></i> Redação
+                </a>
+                <a href="gamificacao.html" class="menu-item ativo">
+                    <i class="fa-solid fa-bullseye"></i> Missões
+                </a>
+                <a href="metodos-estudo.html" class="menu-item">
+                    <i class="fa-solid fa-brain"></i> Métodos de estudo
+                </a>
+                <a href="jogos.html" class="menu-item">
+                    <i class="fa-solid fa-gamepad"></i> Jogos
+                </a>
+                <a href="banco-questoes.html" class="menu-item">
+                    <i class="fa-solid fa-database"></i>
+                    Banco de Questões
+                </a>
+                <a href="duvidas.html" class="menu-item">
+                    <i class="fa-solid fa-circle-question"></i> Dúvidas
+                </a>
+            </nav>
+            <button id="btnSair" class="btn-sair">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>&nbsp; Sair
+            </button>
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="conteudo-dashboard">
+
+            <header class="topo-dashboard">
+                <div></div>
+                <div class="usuario-topo">
+                    <div class="icone-usuario"><i class="fa-solid fa-user"></i></div>
+                    <span id="nomeTopo">Estudante</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+            </header>
+
+            <section class="dashboard-principal" style="flex-direction: column; gap: 24px;">
+
+                <!-- CABEÇALHO DA PÁGINA -->
+                <div class="boas-vindas" style="margin-bottom: 0;">
+                    <div>
+                        <h1><i class="fa-solid fa-bullseye" style="color: var(--amarelo);"></i> Missões & XP</h1>
+                        <p>Complete suas metas diárias, acumule experiência e desbloqueie conquistas na sua jornada rumo ao ENEM.</p>
+                    </div>
+                </div>
+
+                <!-- CARD DE XP E NÍVEL -->
+                <div class="card-xp-nivel" id="cardXpNivel">
+                    <div class="xp-nivel-loading">
+                        <i class="fa-solid fa-spinner fa-spin"></i> Carregando seu nível e XP...
+                    </div>
+                </div>
+
+                <!-- MISSÕES DE HOJE -->
+                <div class="secao-gamificacao" id="secaoMissoesDoDia">
+                    <div class="secao-cabecalho-missoes">
+                        <h2><i class="fa-solid fa-calendar-day" style="color: var(--azul);"></i> Missões de Hoje</h2>
+                        <span class="badge-contador-secao" id="contadorMissoesHoje">0</span>
+                    </div>
+                    <div id="listaMissoesHoje" class="lista-missoes">
+                        <div class="missao-loading"><i class="fa-solid fa-spinner fa-spin"></i> Carregando missões de hoje...</div>
+                    </div>
+                </div>
+
+                <!-- MISSÕES PENDENTES DE DIAS ANTERIORES -->
+                <div class="secao-gamificacao" id="secaoMissoesPendentes" style="display: none;">
+                    <div class="secao-cabecalho-missoes">
+                        <h2><i class="fa-solid fa-clock-rotate-left" style="color: #e65100;"></i> Missões Pendentes Anteriores</h2>
+                        <span class="badge-contador-secao badge-laranja" id="contadorMissoesPendentes">0</span>
+                    </div>
+                    <p class="subtexto-secao">Estas missões continuam ativas para você concluir e não perder o XP.</p>
+                    <div id="listaMissoesPendentes" class="lista-missoes"></div>
+                </div>
+
+                <!-- MISSÕES CONCLUÍDAS -->
+                <div class="secao-gamificacao" id="secaoMissoesConcluidas" style="display: none;">
+                    <div class="secao-cabecalho-missoes">
+                        <h2><i class="fa-solid fa-circle-check" style="color: #2E7D32;"></i> Missões Concluídas</h2>
+                        <span class="badge-contador-secao badge-verde" id="contadorMissoesConcluidas">0</span>
+                    </div>
+                    <div id="listaMissoesConcluidas" class="lista-missoes"></div>
+                </div>
+
+                <!-- CONQUISTAS -->
+                <div class="secao-gamificacao" id="secaoConquistas">
+                    <div class="secao-cabecalho-missoes">
+                        <h2><i class="fa-solid fa-medal" style="color: var(--amarelo);"></i> Conquistas & Medalhas</h2>
+                        <span class="badge-contador-secao" id="contadorConquistas">0 / 0</span>
+                    </div>
+                    <div id="listaConquistas" class="grade-conquistas">
+                        <div class="missao-loading"><i class="fa-solid fa-spinner fa-spin"></i> Carregando conquistas...</div>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <script src="js/gamificacao.js"></script>
+    <script src="js/rolagem.js"></script>
+</body>
+
+</html>

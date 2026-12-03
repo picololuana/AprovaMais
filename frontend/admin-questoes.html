@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin — Banco de Questões | Aprova+</title>
+    <meta name="description" content="Área administrativa para cadastrar, editar, publicar e gerenciar questões do banco Aprova+.">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* =============================================
+           ADMIN QUESTÕES — LAYOUT
+           ============================================= */
+        body { background: var(--cinza-fundo); }
+
+        .admin-layout {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR ADMIN */
+        .admin-sidebar {
+            background: var(--azul-escuro);
+            color: white;
+            padding: 28px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .admin-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 8px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+            margin-bottom: 8px;
+        }
+
+        .admin-logo i { color: var(--amarelo); font-size: 22px; }
+        .admin-logo strong { font-size: 18px; font-weight: 700; }
+        .admin-logo span { color: var(--amarelo); }
+        .admin-badge {
+            background: var(--amarelo);
+            color: var(--azul-escuro);
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .admin-nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            color: rgba(255,255,255,0.75);
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+            text-decoration: none;
+        }
+        .admin-nav-item:hover,
+        .admin-nav-item.ativo {
+            background: rgba(255,255,255,0.12);
+            color: white;
+        }
+        .admin-nav-item.ativo { background: rgba(255,201,40,0.15); color: var(--amarelo); }
+        .admin-nav-item i { width: 18px; text-align: center; }
+
+        .admin-nav-sep {
+            height: 1px;
+            background: rgba(255,255,255,0.1);
+            margin: 8px 0;
+        }
+
+        .admin-sidebar-footer {
+            margin-top: auto;
+        }
+
+        /* CONTEÚDO PRINCIPAL */
+        .admin-content {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .admin-topbar {
+            background: var(--branco);
+            border-bottom: 1px solid var(--cinza-claro);
+            padding: 16px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .admin-topbar-titulo {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--azul-escuro);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .admin-topbar-acoes {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-novo {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--azul);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+        .btn-novo:hover { background: var(--azul-escuro); transform: translateY(-1px); }
+
+        .btn-sec {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            background: var(--azul-claro);
+            color: var(--azul);
+            border: none;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-decoration: none;
+        }
+        .btn-sec:hover { background: #d1e3ff; }
+
+        .admin-main {
+            padding: 28px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        /* STATS CARDS */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: var(--branco);
+            border-radius: 14px;
+            padding: 20px;
+            border: var(--borda-card);
+            box-shadow: var(--sombra-card);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .stat-icone {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .stat-icone.publicada { background: #ECFDF5; color: #059669; }
+        .stat-icone.rascunho { background: var(--cinza-claro); color: var(--cinza); }
+        .stat-icone.revisao { background: #FFF5CC; color: #B38600; }
+        .stat-icone.inativa { background: #FEF2F2; color: #DC2626; }
+        .stat-icone.total { background: var(--azul-claro); color: var(--azul); }
+
+        .stat-info small {
+            display: block;
+            font-size: 11px;
+            color: var(--cinza);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .stat-info strong {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--azul-escuro);
+        }
+
+        /* FILTROS ADMIN */
+        .admin-filtros {
+            background: var(--branco);
+            border-radius: 14px;
+            padding: 20px 22px;
+            border: var(--borda-card);
+            box-shadow: var(--sombra-card);
+            margin-bottom: 20px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: flex-end;
+        }
+
+        .admin-filtro-grupo {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            flex: 1;
+            min-width: 140px;
+        }
+
+        .admin-filtro-grupo label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--cinza);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .admin-select {
+            padding: 9px 12px;
+            border: 1.5px solid var(--cinza-claro);
+            border-radius: 9px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            color: var(--texto);
+            background: var(--branco);
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+        .admin-select:focus { outline: none; border-color: var(--azul); }
+
+        .admin-busca-wrap {
+            position: relative;
+            flex: 2;
+            min-width: 200px;
+        }
+        .admin-busca-wrap i {
+            position: absolute;
+            left: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--cinza);
+            font-size: 13px;
+        }
+        .admin-busca-input {
+            width: 100%;
+            padding: 9px 11px 9px 32px;
+            border: 1.5px solid var(--cinza-claro);
+            border-radius: 9px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            transition: border-color 0.2s;
+        }
+        .admin-busca-input:focus { outline: none; border-color: var(--azul); }
+
+        /* TABELA */
+        .tabela-container {
+            background: var(--branco);
+            border-radius: 14px;
+            border: var(--borda-card);
+            box-shadow: var(--sombra-card);
+            overflow: hidden;
+        }
+
+        .tabela-header-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--cinza-claro);
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tabela-header-info span {
+            font-size: 13px;
+            color: var(--cinza);
+        }
+
+        .tabela-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead th {
+            background: var(--cinza-fundo);
+            padding: 12px 16px;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--cinza);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            border-bottom: 1px solid var(--cinza-claro);
+        }
+
+        tbody tr {
+            border-bottom: 1px solid var(--cinza-claro);
+            transition: background 0.15s;
+        }
+        tbody tr:last-child { border-bottom: none; }
+        tbody tr:hover { background: var(--azul-muito-claro); }
+
+        tbody td {
+            padding: 12px 16px;
+            font-size: 13px;
+            color: var(--texto);
+            vertical-align: middle;
+        }
+
+        .td-enunciado {
+            max-width: 320px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .badge-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+
+        .badge-publicada { background: #ECFDF5; color: #059669; }
+        .badge-rascunho { background: var(--cinza-claro); color: var(--cinza); }
+        .badge-revisao { background: #FFF5CC; color: #B38600; }
+        .badge-inativa { background: #FEF2F2; color: #DC2626; }
+
+        .badge-dif {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 12px;
+            white-space: nowrap;
+        }
+        .badge-facil { background: #ECFDF5; color: #059669; }
+        .badge-medio { background: #EFF6FF; color: #2563EB; }
+        .badge-dificil { background: #FEF2F2; color: #DC2626; }
+
+        .acoes-celula {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .btn-acao {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            transition: all 0.15s;
+        }
+        .btn-acao-editar { background: var(--azul-claro); color: var(--azul); }
+        .btn-acao-editar:hover { background: var(--azul); color: white; }
+        .btn-acao-publicar { background: #ECFDF5; color: #059669; }
+        .btn-acao-publicar:hover { background: #059669; color: white; }
+        .btn-acao-inativar { background: #FEF2F2; color: #DC2626; }
+        .btn-acao-inativar:hover { background: #DC2626; color: white; }
+        .btn-acao-excluir { background: #FEF2F2; color: #991B1B; }
+        .btn-acao-excluir:hover { background: #991B1B; color: white; }
+
+        /* PAGINAÇÃO ADMIN */
+        .admin-paginacao {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 20px;
+            border-top: 1px solid var(--cinza-claro);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .admin-paginacao-btns {
+            display: flex;
+            gap: 6px;
+        }
+
+        .pag-btn {
+            min-width: 34px;
+            height: 34px;
+            padding: 0 8px;
+            border: 1.5px solid var(--cinza-claro);
+            border-radius: 8px;
+            background: var(--branco);
+            color: var(--texto);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.15s;
+        }
+        .pag-btn:hover:not(:disabled) { border-color: var(--azul); color: var(--azul); }
+        .pag-btn.ativo { background: var(--azul); border-color: var(--azul); color: white; }
+        .pag-btn:disabled { opacity: 0.4; cursor: default; }
+
+        /* MODAL */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(8,59,130,0.45);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-overlay.aberto { display: flex; }
+
+        .modal {
+            background: var(--branco);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 720px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 24px 60px rgba(8,59,130,0.18);
+            animation: modalSlide 0.25s ease;
+        }
+
+        @keyframes modalSlide {
+            from { opacity: 0; transform: translateY(-20px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .modal-header {
+            padding: 24px 28px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--cinza-claro);
+        }
+
+        .modal-header h2 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--azul-escuro);
+        }
+
+        .btn-fechar-modal {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: none;
+            background: var(--cinza-claro);
+            color: var(--texto);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+        .btn-fechar-modal:hover { background: var(--azul-claro); color: var(--azul); }
+
+        .modal-body {
+            padding: 24px 28px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-grupo {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-grupo.full { grid-column: 1 / -1; }
+
+        .form-grupo label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--cinza);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .form-grupo label span { color: #DC2626; }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            padding: 10px 13px;
+            border: 1.5px solid var(--cinza-claro);
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            color: var(--texto);
+            transition: border-color 0.2s;
+            background: var(--branco);
+        }
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus { outline: none; border-color: var(--azul); }
+
+        .form-textarea { resize: vertical; min-height: 80px; }
+
+        .alternativas-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .alternativa-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .alt-label {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--azul-claro);
+            color: var(--azul);
+            font-weight: 700;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 8px;
+        }
+
+        .modal-footer {
+            padding: 16px 28px;
+            border-top: 1px solid var(--cinza-claro);
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .btn-salvar {
+            padding: 11px 26px;
+            background: var(--azul);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-salvar:hover { background: var(--azul-escuro); }
+        .btn-salvar:disabled { opacity: 0.6; cursor: default; }
+
+        .btn-cancelar {
+            padding: 11px 20px;
+            background: var(--cinza-claro);
+            color: var(--texto);
+            border: none;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-cancelar:hover { background: var(--cinza-claro); filter: brightness(0.95); }
+
+        /* TOAST */
+        .toast {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            background: var(--azul-escuro);
+            color: white;
+            padding: 14px 20px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 9999;
+            box-shadow: 0 8px 24px rgba(8,59,130,0.2);
+            animation: toastIn 0.3s ease, toastOut 0.3s ease 2.7s forwards;
+        }
+        .toast.sucesso { background: #059669; }
+        .toast.erro { background: #DC2626; }
+
+        @keyframes toastIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes toastOut { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(16px); } }
+
+        /* LOADING */
+        .admin-loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+            gap: 12px;
+            color: var(--cinza);
+        }
+        .mini-spinner {
+            width: 24px;
+            height: 24px;
+            border: 3px solid var(--cinza-claro);
+            border-top-color: var(--azul);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Responsivo */
+        @media (max-width: 900px) {
+            .admin-layout { grid-template-columns: 1fr; }
+            .admin-sidebar { display: none; }
+            .form-grid { grid-template-columns: 1fr; }
+            .alternativas-form { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR ADMIN -->
+    <aside class="admin-sidebar">
+        <div class="admin-logo">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <strong>Aprova<span>+</span></strong>
+            <span class="admin-badge">Admin</span>
+        </div>
+
+        <button class="admin-nav-item ativo" id="navQuestoes" onclick="mostrarSecao('questoes')">
+            <i class="fa-solid fa-database"></i>
+            Banco de Questões
+        </button>
+        <button class="admin-nav-item" id="navStats" onclick="mostrarSecao('stats')">
+            <i class="fa-solid fa-chart-bar"></i>
+            Estatísticas
+        </button>
+        <div class="admin-nav-sep"></div>
+
+        <div class="admin-sidebar-footer">
+            <a href="dashboard.html" class="admin-nav-item">
+                <i class="fa-solid fa-arrow-left"></i>
+                Voltar ao Dashboard
+            </a>
+            <a href="banco-questoes.html" class="admin-nav-item">
+                <i class="fa-solid fa-eye"></i>
+                Ver como Estudante
+            </a>
+        </div>
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <div class="admin-content">
+
+        <!-- TOPBAR -->
+        <div class="admin-topbar">
+            <div class="admin-topbar-titulo">
+                <i class="fa-solid fa-database" style="color: var(--azul);"></i>
+                <span id="topbarTitulo">Banco de Questões</span>
+            </div>
+            <div class="admin-topbar-acoes">
+                <a href="banco-questoes.html" class="btn-sec">
+                    <i class="fa-solid fa-eye"></i>
+                    Ver como Estudante
+                </a>
+                <button class="btn-novo" id="btnNovaQuestao" onclick="abrirModalNovaQuestao()">
+                    <i class="fa-solid fa-plus"></i>
+                    Nova Questão
+                </button>
+            </div>
+        </div>
+
+        <!-- ÁREA PRINCIPAL -->
+        <div class="admin-main">
+
+            <!-- SEÇÃO QUESTÕES -->
+            <section id="secaoQuestoes">
+
+                <!-- STATS RÁPIDAS -->
+                <div class="stats-grid" id="statsGrid">
+                    <div class="stat-card">
+                        <div class="stat-icone total"><i class="fa-solid fa-database"></i></div>
+                        <div class="stat-info"><small>Total</small><strong id="statTotal">—</strong></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icone publicada"><i class="fa-solid fa-circle-check"></i></div>
+                        <div class="stat-info"><small>Publicadas</small><strong id="statPublicadas">—</strong></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icone rascunho"><i class="fa-solid fa-file-pen"></i></div>
+                        <div class="stat-info"><small>Rascunhos</small><strong id="statRascunhos">—</strong></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icone revisao"><i class="fa-solid fa-clock"></i></div>
+                        <div class="stat-info"><small>Em Revisão</small><strong id="statRevisao">—</strong></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icone inativa"><i class="fa-solid fa-eye-slash"></i></div>
+                        <div class="stat-info"><small>Inativas</small><strong id="statInativas">—</strong></div>
+                    </div>
+                </div>
+
+                <!-- FILTROS ADMIN -->
+                <div class="admin-filtros">
+                    <div class="admin-filtro-grupo">
+                        <label>Disciplina</label>
+                        <select class="admin-select" id="adminFiltroDisciplina">
+                            <option value="">Todas</option>
+                        </select>
+                    </div>
+                    <div class="admin-filtro-grupo">
+                        <label>Assunto</label>
+                        <select class="admin-select" id="adminFiltroAssunto">
+                            <option value="">Todos</option>
+                        </select>
+                    </div>
+                    <div class="admin-filtro-grupo">
+                        <label>Status</label>
+                        <select class="admin-select" id="adminFiltroStatus">
+                            <option value="">Todos</option>
+                            <option value="publicada">Publicadas</option>
+                            <option value="rascunho">Rascunhos</option>
+                            <option value="revisao">Em Revisão</option>
+                            <option value="inativa">Inativas</option>
+                        </select>
+                    </div>
+                    <div class="admin-filtro-grupo">
+                        <label>Dificuldade</label>
+                        <select class="admin-select" id="adminFiltroDificuldade">
+                            <option value="">Qualquer</option>
+                            <option value="facil">Fácil</option>
+                            <option value="medio">Médio</option>
+                            <option value="dificil">Difícil</option>
+                        </select>
+                    </div>
+                    <div class="admin-busca-wrap">
+                        <label style="font-size:11px;font-weight:700;color:var(--cinza);text-transform:uppercase;letter-spacing:0.4px;display:block;margin-bottom:5px;">Busca</label>
+                        <div style="position:relative;">
+                            <i class="fa-solid fa-magnifying-glass" style="position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--cinza);font-size:13px;"></i>
+                            <input type="text" class="admin-busca-input" id="adminFiltroBusca" placeholder="Buscar no enunciado..." style="padding-left:32px;">
+                        </div>
+                    </div>
+                    <div style="display:flex;gap:8px;align-items:flex-end;">
+                        <button class="btn-novo" onclick="adminCarregarQuestoes(1)" style="padding: 10px 16px;">
+                            <i class="fa-solid fa-search"></i>
+                        </button>
+                        <button class="btn-sec" onclick="adminLimparFiltros()" style="padding: 10px 14px;">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TABELA -->
+                <div class="tabela-container">
+                    <div class="tabela-header-info">
+                        <span id="adminInfoResultados">Carregando...</span>
+                        <select class="admin-select" id="adminLimit" style="width:auto;" onchange="adminCarregarQuestoes(1)">
+                            <option value="10">10 por página</option>
+                            <option value="20" selected>20 por página</option>
+                            <option value="50">50 por página</option>
+                        </select>
+                    </div>
+                    <div class="tabela-wrapper">
+                        <table id="tabelaQuestoes">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Enunciado</th>
+                                    <th>Disciplina</th>
+                                    <th>Assunto</th>
+                                    <th>Dificuldade</th>
+                                    <th>Vestibular</th>
+                                    <th>Ano</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="corpoTabelaQuestoes">
+                                <tr>
+                                    <td colspan="9">
+                                        <div class="admin-loading">
+                                            <div class="mini-spinner"></div>
+                                            Carregando questões...
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="admin-paginacao">
+                        <span id="adminPaginacaoInfo" style="font-size:13px;color:var(--cinza);">—</span>
+                        <div class="admin-paginacao-btns" id="adminPaginacaoBtns"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEÇÃO ESTATÍSTICAS -->
+            <section id="secaoStats" style="display:none;">
+                <div id="statsConteudo">
+                    <div class="admin-loading"><div class="mini-spinner"></div> Carregando estatísticas...</div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+</div>
+
+<!-- MODAL NOVA/EDITAR QUESTÃO -->
+<div class="modal-overlay" id="modalQuestao">
+    <div class="modal">
+        <div class="modal-header">
+            <h2 id="modalTitulo">Nova Questão</h2>
+            <button class="btn-fechar-modal" onclick="fecharModal()" title="Fechar">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <form id="formQuestao">
+                <input type="hidden" id="questaoEditandoId">
+                <div class="form-grid">
+                    <div class="form-grupo">
+                        <label>Disciplina <span>*</span></label>
+                        <select class="form-select" id="formDisciplina" required>
+                            <option value="">Selecione...</option>
+                        </select>
+                    </div>
+                    <div class="form-grupo">
+                        <label>Assunto <span>*</span></label>
+                        <select class="form-select" id="formAssunto" required>
+                            <option value="">Selecione a disciplina primeiro</option>
+                        </select>
+                    </div>
+                    <div class="form-grupo full">
+                        <label>Enunciado <span>*</span></label>
+                        <textarea class="form-textarea" id="formEnunciado" placeholder="Digite o enunciado da questão..." rows="4" required style="min-height:100px;"></textarea>
+                    </div>
+
+                    <div class="form-grupo full">
+                        <label>Alternativas <span>*</span></label>
+                        <div class="alternativas-form">
+                            <div class="alternativa-row">
+                                <div class="alt-label">A</div>
+                                <input class="form-input" id="formAltA" placeholder="Alternativa A" required style="flex:1;">
+                            </div>
+                            <div class="alternativa-row">
+                                <div class="alt-label">B</div>
+                                <input class="form-input" id="formAltB" placeholder="Alternativa B" required style="flex:1;">
+                            </div>
+                            <div class="alternativa-row">
+                                <div class="alt-label">C</div>
+                                <input class="form-input" id="formAltC" placeholder="Alternativa C" required style="flex:1;">
+                            </div>
+                            <div class="alternativa-row">
+                                <div class="alt-label">D</div>
+                                <input class="form-input" id="formAltD" placeholder="Alternativa D" required style="flex:1;">
+                            </div>
+                            <div class="alternativa-row">
+                                <div class="alt-label">E</div>
+                                <input class="form-input" id="formAltE" placeholder="Alternativa E" required style="flex:1;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-grupo">
+                        <label>Resposta Correta <span>*</span></label>
+                        <select class="form-select" id="formRespostaCorreta" required>
+                            <option value="">Selecione...</option>
+                            <option value="A">A</option>
+                            <option value="B">B</option>
+                            <option value="C">C</option>
+                            <option value="D">D</option>
+                            <option value="E">E</option>
+                        </select>
+                    </div>
+                    <div class="form-grupo">
+                        <label>Dificuldade <span>*</span></label>
+                        <select class="form-select" id="formDificuldade" required>
+                            <option value="">Selecione...</option>
+                            <option value="facil">Fácil</option>
+                            <option value="medio">Médio</option>
+                            <option value="dificil">Difícil</option>
+                        </select>
+                    </div>
+                    <div class="form-grupo">
+                        <label>Vestibular</label>
+                        <select class="form-select" id="formVestibular">
+                            <option value="ENEM">ENEM</option>
+                            <option value="FUVEST">FUVEST</option>
+                            <option value="UNICAMP">UNICAMP</option>
+                            <option value="UNESP">UNESP</option>
+                            <option value="COMVEST">COMVEST</option>
+                            <option value="Outros">Outros</option>
+                        </select>
+                    </div>
+                    <div class="form-grupo">
+                        <label>Ano</label>
+                        <input type="number" class="form-input" id="formAno" placeholder="Ex: 2024" min="2000" max="2030">
+                    </div>
+                    <div class="form-grupo">
+                        <label>Status</label>
+                        <select class="form-select" id="formStatus">
+                            <option value="rascunho">Rascunho</option>
+                            <option value="revisao">Em Revisão</option>
+                            <option value="publicada">Publicada</option>
+                            <option value="inativa">Inativa</option>
+                        </select>
+                    </div>
+                    <div class="form-grupo full">
+                        <label>Explicação / Gabarito Comentado</label>
+                        <textarea class="form-textarea" id="formExplicacao" placeholder="Explique a solução da questão (opcional)..." rows="3"></textarea>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-cancelar" onclick="fecharModal()">Cancelar</button>
+            <button class="btn-salvar" id="btnSalvarQuestao" onclick="salvarQuestao()">
+                <i class="fa-solid fa-floppy-disk"></i>
+                Salvar Questão
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+// =============================================
+// ADMIN BANCO DE QUESTÕES — admin-questoes.js
+// =============================================
+
+const API_BASE = 'http://localhost:3000/api/usuarios';
+let disciplinas = [];
+let assuntosCache = {};
+let adminPaginaAtual = 1;
+let adminTotalPaginas = 1;
+
+// =============================================
+// INICIALIZAÇÃO
+// =============================================
+document.addEventListener('DOMContentLoaded', async () => {
+    await carregarDisciplinas();
+    await adminCarregarQuestoes(1);
+    await carregarStatsRapidas();
+    configurarEventosAdmin();
+});
+
+function mostrarSecao(secao) {
+    document.getElementById('secaoQuestoes').style.display = secao === 'questoes' ? 'block' : 'none';
+    document.getElementById('secaoStats').style.display = secao === 'stats' ? 'block' : 'none';
+    document.getElementById('topbarTitulo').textContent = secao === 'questoes' ? 'Banco de Questões' : 'Estatísticas';
+
+    document.querySelectorAll('.admin-nav-item').forEach(el => el.classList.remove('ativo'));
+    if (secao === 'questoes') document.getElementById('navQuestoes')?.classList.add('ativo');
+    if (secao === 'stats') document.getElementById('navStats')?.classList.add('ativo');
+
+    if (secao === 'stats') carregarStatsDetalhadas();
+}
+
+// =============================================
+// CARREGAR DISCIPLINAS
+// =============================================
+async function carregarDisciplinas() {
+    try {
+        const res = await fetch(`${API_BASE}/disciplinas`);
+        const data = await res.json();
+        disciplinas = data.disciplinas || data || [];
+
+        const selects = ['adminFiltroDisciplina', 'formDisciplina'];
+        selects.forEach(id => {
+            const sel = document.getElementById(id);
+            if (!sel) return;
+            disciplinas.forEach(d => {
+                const opt = document.createElement('option');
+                opt.value = d.id;
+                opt.textContent = d.nome;
+                sel.appendChild(opt);
+            });
+        });
+    } catch (err) { console.error('Erro ao carregar disciplinas:', err); }
+}
+
+async function carregarAssuntos(disciplinaId, selectId) {
+    const sel = document.getElementById(selectId);
+    if (!sel) return;
+    sel.innerHTML = '<option value="">Todos</option>';
+    if (!disciplinaId) return;
+
+    if (assuntosCache[disciplinaId]) {
+        popular(assuntosCache[disciplinaId]);
+        return;
+    }
+    try {
+        const res = await fetch(`${API_BASE}/assuntos/${disciplinaId}`);
+        const data = await res.json();
+        const lista = data.assuntos || data || [];
+        assuntosCache[disciplinaId] = lista;
+        popular(lista);
+    } catch (err) { console.error('Erro ao carregar assuntos:', err); }
+
+    function popular(lista) {
+        if (selectId === 'formAssunto') sel.innerHTML = '<option value="">Selecione...</option>';
+        else sel.innerHTML = '<option value="">Todos</option>';
+        lista.forEach(a => {
+            const opt = document.createElement('option');
+            opt.value = a.id;
+            opt.textContent = a.nome;
+            sel.appendChild(opt);
+        });
+    }
+}
+
+// =============================================
+// CARREGAR STATS RÁPIDAS
+// =============================================
+async function carregarStatsRapidas() {
+    try {
+        const res = await fetch(`${API_BASE}/admin/questoes/stats`);
+        const data = await res.json();
+        if (!data.sucesso) return;
+        document.getElementById('statTotal').textContent = data.total_questoes;
+        document.getElementById('statPublicadas').textContent = data.total_por_status?.publicada || 0;
+        document.getElementById('statRascunhos').textContent = data.total_por_status?.rascunho || 0;
+        document.getElementById('statRevisao').textContent = data.total_por_status?.revisao || 0;
+        document.getElementById('statInativas').textContent = data.total_por_status?.inativa || 0;
+    } catch (err) { console.error('Erro stats:', err); }
+}
+
+// =============================================
+// CARREGAR QUESTÕES (ADMIN)
+// =============================================
+async function adminCarregarQuestoes(pagina = 1) {
+    adminPaginaAtual = pagina;
+    document.getElementById('corpoTabelaQuestoes').innerHTML = `
+        <tr><td colspan="9"><div class="admin-loading"><div class="mini-spinner"></div> Carregando...</div></td></tr>`;
+
+    const params = new URLSearchParams({
+        page: pagina,
+        limit: document.getElementById('adminLimit').value || 20
+    });
+
+    const fd = document.getElementById('adminFiltroDisciplina').value;
+    const fa = document.getElementById('adminFiltroAssunto').value;
+    const fs = document.getElementById('adminFiltroStatus').value;
+    const fdif = document.getElementById('adminFiltroDificuldade').value;
+    const fb = document.getElementById('adminFiltroBusca').value.trim();
+
+    if (fa) params.set('assunto_id', fa);
+    else if (fd) params.set('disciplina_id', fd);
+    if (fs) params.set('status', fs);
+    if (fdif) params.set('dificuldade', fdif);
+    if (fb) params.set('busca', fb);
+
+    try {
+        const res = await fetch(`${API_BASE}/admin/questoes?${params}`);
+        const data = await res.json();
+        if (!data.sucesso) throw new Error(data.mensagem);
+
+        adminTotalPaginas = data.total_paginas;
+        renderizarTabela(data.questoes);
+        renderizarPaginacaoAdmin(pagina, data.total_paginas, data.total);
+    } catch (err) {
+        console.error('Erro:', err);
+        document.getElementById('corpoTabelaQuestoes').innerHTML = `
+            <tr><td colspan="9" style="text-align:center;padding:40px;color:var(--cinza);">
+                <i class="fa-solid fa-triangle-exclamation"></i> Erro ao carregar questões
+            </td></tr>`;
+    }
+}
+
+// =============================================
+// RENDERIZAR TABELA
+// =============================================
+function renderizarTabela(questoes) {
+    const tbody = document.getElementById('corpoTabelaQuestoes');
+    if (!questoes || questoes.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;padding:40px;color:var(--cinza);">
+            <i class="fa-solid fa-box-open"></i> Nenhuma questão encontrada
+        </td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML = questoes.map(q => {
+        const status = q.status || 'publicada';
+        const badgeStatus = {
+            publicada: '<span class="badge-status badge-publicada"><i class="fa-solid fa-circle-check"></i> Publicada</span>',
+            rascunho: '<span class="badge-status badge-rascunho"><i class="fa-solid fa-file-pen"></i> Rascunho</span>',
+            revisao: '<span class="badge-status badge-revisao"><i class="fa-solid fa-clock"></i> Revisão</span>',
+            inativa: '<span class="badge-status badge-inativa"><i class="fa-solid fa-eye-slash"></i> Inativa</span>'
+        }[status] || `<span class="badge-status badge-rascunho">${status}</span>`;
+
+        const badgeDif = {
+            facil: '<span class="badge-dif badge-facil">Fácil</span>',
+            medio: '<span class="badge-dif badge-medio">Médio</span>',
+            dificil: '<span class="badge-dif badge-dificil">Difícil</span>'
+        }[q.dificuldade] || `<span class="badge-dif">${q.dificuldade}</span>`;
+
+        const btnPublicar = status !== 'publicada'
+            ? `<button class="btn-acao btn-acao-publicar" onclick="alterarStatus(${q.id},'publicada')" title="Publicar"><i class="fa-solid fa-circle-check"></i></button>` : '';
+        const btnInativar = status === 'publicada'
+            ? `<button class="btn-acao btn-acao-inativar" onclick="alterarStatus(${q.id},'inativa')" title="Desativar"><i class="fa-solid fa-eye-slash"></i></button>` : '';
+
+        return `<tr>
+            <td style="font-weight:600;color:var(--azul);">#${String(q.id).padStart(3,'0')}</td>
+            <td class="td-enunciado" title="${escapeHtml(q.enunciado)}">${escapeHtml((q.enunciado || '').substring(0, 70))}${q.enunciado?.length > 70 ? '...' : ''}</td>
+            <td style="white-space:nowrap;">${escapeHtml(q.disciplina_nome || '—')}</td>
+            <td style="max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${escapeHtml(q.assunto_nome || '')}">${escapeHtml(q.assunto_nome || '—')}</td>
+            <td>${badgeDif}</td>
+            <td>${escapeHtml(q.vestibular || '—')}</td>
+            <td>${q.ano || '—'}</td>
+            <td>${badgeStatus}</td>
+            <td>
+                <div class="acoes-celula">
+                    <button class="btn-acao btn-acao-editar" onclick="editarQuestao(${q.id})" title="Editar">
+                        <i class="fa-solid fa-pen"></i>
+                    </button>
+                    ${btnPublicar}
+                    ${btnInativar}
+                    <button class="btn-acao btn-acao-excluir" onclick="excluirQuestao(${q.id})" title="Excluir">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </div>
+            </td>
+        </tr>`;
+    }).join('');
+}
+
+function escapeHtml(str) {
+    return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// =============================================
+// PAGINAÇÃO ADMIN
+// =============================================
+function renderizarPaginacaoAdmin(atual, total, totalRegistros) {
+    document.getElementById('adminPaginacaoInfo').textContent = `Página ${atual} de ${total} (${totalRegistros} questões)`;
+    const container = document.getElementById('adminPaginacaoBtns');
+    container.innerHTML = '';
+
+    const btnAnterior = document.createElement('button');
+    btnAnterior.className = 'pag-btn';
+    btnAnterior.innerHTML = '<i class="fa-solid fa-chevron-left"></i>';
+    btnAnterior.disabled = atual === 1;
+    btnAnterior.onclick = () => adminCarregarQuestoes(atual - 1);
+    container.appendChild(btnAnterior);
+
+    const range = gerarRange(atual, total);
+    range.forEach(p => {
+        if (p === '...') {
+            const span = document.createElement('span');
+            span.style.padding = '0 4px';
+            span.style.color = 'var(--cinza)';
+            span.textContent = '...';
+            container.appendChild(span);
+        } else {
+            const btn = document.createElement('button');
+            btn.className = `pag-btn${p === atual ? ' ativo' : ''}`;
+            btn.textContent = p;
+            btn.onclick = () => adminCarregarQuestoes(p);
+            container.appendChild(btn);
+        }
+    });
+
+    const btnProx = document.createElement('button');
+    btnProx.className = 'pag-btn';
+    btnProx.innerHTML = '<i class="fa-solid fa-chevron-right"></i>';
+    btnProx.disabled = atual === total;
+    btnProx.onclick = () => adminCarregarQuestoes(atual + 1);
+    container.appendChild(btnProx);
+}
+
+function gerarRange(atual, total) {
+    if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+    const range = [1];
+    if (atual > 3) range.push('...');
+    for (let i = Math.max(2, atual - 1); i <= Math.min(total - 1, atual + 1); i++) range.push(i);
+    if (atual < total - 2) range.push('...');
+    if (total > 1) range.push(total);
+    return range;
+}
+
+// =============================================
+// MODAL — NOVA/EDITAR QUESTÃO
+// =============================================
+function abrirModalNovaQuestao() {
+    document.getElementById('modalTitulo').textContent = 'Nova Questão';
+    document.getElementById('questaoEditandoId').value = '';
+    document.getElementById('formQuestao').reset();
+    document.getElementById('formAssunto').innerHTML = '<option value="">Selecione a disciplina primeiro</option>';
+    document.getElementById('modalQuestao').classList.add('aberto');
+}
+
+async function editarQuestao(id) {
+    document.getElementById('modalTitulo').textContent = 'Editar Questão';
+    document.getElementById('questaoEditandoId').value = id;
+    document.getElementById('modalQuestao').classList.add('aberto');
+
+    try {
+        // Busca questão da lista carregada ou da API admin
+        const res = await fetch(`${API_BASE}/admin/questoes?page=1&limit=1000`);
+        const data = await res.json();
+        const q = (data.questoes || []).find(x => Number(x.id) === Number(id));
+        if (!q) { mostrarToast('Questão não encontrada.', 'erro'); fecharModal(); return; }
+
+        document.getElementById('formEnunciado').value = q.enunciado || '';
+        document.getElementById('formAltA').value = q.alternativa_a || '';
+        document.getElementById('formAltB').value = q.alternativa_b || '';
+        document.getElementById('formAltC').value = q.alternativa_c || '';
+        document.getElementById('formAltD').value = q.alternativa_d || '';
+        document.getElementById('formAltE').value = q.alternativa_e || '';
+        document.getElementById('formRespostaCorreta').value = q.resposta_correta || '';
+        document.getElementById('formDificuldade').value = q.dificuldade || '';
+        document.getElementById('formVestibular').value = q.vestibular || 'ENEM';
+        document.getElementById('formAno').value = q.ano || '';
+        document.getElementById('formExplicacao').value = q.explicacao || '';
+        document.getElementById('formStatus').value = q.status || 'publicada';
+
+        if (q.disciplina_id) {
+            document.getElementById('formDisciplina').value = q.disciplina_id;
+            await carregarAssuntos(q.disciplina_id, 'formAssunto');
+            document.getElementById('formAssunto').value = q.assunto_id;
+        }
+    } catch (err) {
+        mostrarToast('Erro ao carregar dados da questão.', 'erro');
+        fecharModal();
+    }
+}
+
+function fecharModal() {
+    document.getElementById('modalQuestao').classList.remove('aberto');
+}
+
+document.getElementById('modalQuestao').addEventListener('click', (e) => {
+    if (e.target === document.getElementById('modalQuestao')) fecharModal();
+});
+
+// =============================================
+// SALVAR QUESTÃO
+// =============================================
+async function salvarQuestao() {
+    const editandoId = document.getElementById('questaoEditandoId').value;
+    const btnSalvar = document.getElementById('btnSalvarQuestao');
+
+    const payload = {
+        assunto_id: document.getElementById('formAssunto').value,
+        enunciado: document.getElementById('formEnunciado').value.trim(),
+        alternativa_a: document.getElementById('formAltA').value.trim(),
+        alternativa_b: document.getElementById('formAltB').value.trim(),
+        alternativa_c: document.getElementById('formAltC').value.trim(),
+        alternativa_d: document.getElementById('formAltD').value.trim(),
+        alternativa_e: document.getElementById('formAltE').value.trim(),
+        resposta_correta: document.getElementById('formRespostaCorreta').value,
+        dificuldade: document.getElementById('formDificuldade').value,
+        vestibular: document.getElementById('formVestibular').value,
+        ano: document.getElementById('formAno').value || null,
+        explicacao: document.getElementById('formExplicacao').value.trim(),
+        status: document.getElementById('formStatus').value
+    };
+
+    // Validação básica
+    if (!payload.assunto_id || !payload.enunciado || !payload.alternativa_a || !payload.alternativa_b
+        || !payload.alternativa_c || !payload.alternativa_d || !payload.alternativa_e
+        || !payload.resposta_correta || !payload.dificuldade) {
+        mostrarToast('Preencha todos os campos obrigatórios (*).', 'erro');
+        return;
+    }
+
+    btnSalvar.disabled = true;
+    btnSalvar.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Salvando...';
+
+    try {
+        let res;
+        if (editandoId) {
+            res = await fetch(`${API_BASE}/admin/questoes/${editandoId}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+        } else {
+            res = await fetch(`${API_BASE}/admin/questoes`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+        }
+
+        const data = await res.json();
+        if (!data.sucesso) throw new Error(data.mensagem);
+
+        mostrarToast(data.mensagem || 'Questão salva com sucesso!', 'sucesso');
+        fecharModal();
+        await adminCarregarQuestoes(adminPaginaAtual);
+        await carregarStatsRapidas();
+    } catch (err) {
+        mostrarToast(err.message || 'Erro ao salvar questão.', 'erro');
+    } finally {
+        btnSalvar.disabled = false;
+        btnSalvar.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Salvar Questão';
+    }
+}
+
+// =============================================
+// ALTERAR STATUS
+// =============================================
+async function alterarStatus(id, status) {
+    const labels = { publicada: 'publicar', inativa: 'desativar', rascunho: 'salvar como rascunho', revisao: 'enviar para revisão' };
+    if (!confirm(`Deseja ${labels[status] || 'alterar status d'}a questão #${id}?`)) return;
+
+    try {
+        const res = await fetch(`${API_BASE}/admin/questoes/${id}/status`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ status })
+        });
+        const data = await res.json();
+        if (!data.sucesso) throw new Error(data.mensagem);
+        mostrarToast(data.mensagem, 'sucesso');
+        await adminCarregarQuestoes(adminPaginaAtual);
+        await carregarStatsRapidas();
+    } catch (err) {
+        mostrarToast(err.message || 'Erro ao alterar status.', 'erro');
+    }
+}
+
+// =============================================
+// EXCLUIR QUESTÃO
+// =============================================
+async function excluirQuestao(id) {
+    if (!confirm(`Tem certeza que deseja EXCLUIR permanentemente a questão #${id}?\n\nEsta ação não pode ser desfeita.`)) return;
+
+    try {
+        const res = await fetch(`${API_BASE}/admin/questoes/${id}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (!data.sucesso) throw new Error(data.mensagem);
+        mostrarToast('Questão excluída com sucesso!', 'sucesso');
+        await adminCarregarQuestoes(adminPaginaAtual);
+        await carregarStatsRapidas();
+    } catch (err) {
+        mostrarToast(err.message || 'Erro ao excluir questão.', 'erro');
+    }
+}
+
+// =============================================
+// ESTATÍSTICAS DETALHADAS
+// =============================================
+async function carregarStatsDetalhadas() {
+    const container = document.getElementById('statsConteudo');
+    container.innerHTML = '<div class="admin-loading"><div class="mini-spinner"></div> Carregando estatísticas...</div>';
+
+    try {
+        const res = await fetch(`${API_BASE}/admin/questoes/stats`);
+        const data = await res.json();
+        if (!data.sucesso) throw new Error(data.mensagem);
+
+        const porDisciplina = Object.entries(data.total_por_disciplina || {})
+            .sort((a, b) => b[1] - a[1])
+            .map(([nome, total]) => `
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--cinza-claro);">
+                    <span style="font-size:14px;color:var(--texto);">${nome}</span>
+                    <div style="display:flex;align-items:center;gap:12px;">
+                        <div style="width:120px;height:6px;background:var(--cinza-claro);border-radius:3px;overflow:hidden;">
+                            <div style="height:100%;background:var(--azul);border-radius:3px;width:${Math.round((total/data.total_questoes)*100)}%;"></div>
+                        </div>
+                        <strong style="font-size:14px;color:var(--azul-escuro);width:30px;text-align:right;">${total}</strong>
+                    </div>
+                </div>`).join('');
+
+        const maisErradas = (data.questoes_mais_erradas || []).length > 0
+            ? data.questoes_mais_erradas.map(q => `
+                <tr>
+                    <td style="padding:10px 12px;font-size:13px;">#${String(q.id).padStart(3,'0')}</td>
+                    <td style="padding:10px 12px;font-size:13px;max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(q.enunciado)}</td>
+                    <td style="padding:10px 12px;font-size:13px;">${q.assunto_nome}</td>
+                    <td style="padding:10px 12px;font-size:13px;text-align:center;">
+                        <span style="font-weight:700;color:${q.taxa_acerto < 40 ? '#DC2626' : q.taxa_acerto < 70 ? '#B38600' : '#059669'};">${q.taxa_acerto}%</span>
+                    </td>
+                    <td style="padding:10px 12px;font-size:13px;text-align:center;">${q.total_respostas}</td>
+                </tr>`).join('')
+            : '<tr><td colspan="5" style="text-align:center;padding:20px;color:var(--cinza);">Dados insuficientes para análise</td></tr>';
+
+        container.innerHTML = `
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px;">
+                <div style="background:var(--branco);border-radius:14px;border:var(--borda-card);box-shadow:var(--sombra-card);padding:24px;">
+                    <h3 style="font-size:16px;font-weight:700;color:var(--azul-escuro);margin-bottom:16px;display:flex;align-items:center;gap:8px;">
+                        <i class="fa-solid fa-book" style="color:var(--azul);"></i> Questões por Disciplina
+                    </h3>
+                    ${porDisciplina || '<p style="color:var(--cinza);">Sem dados.</p>'}
+                </div>
+                <div style="background:var(--branco);border-radius:14px;border:var(--borda-card);box-shadow:var(--sombra-card);padding:24px;">
+                    <h3 style="font-size:16px;font-weight:700;color:var(--azul-escuro);margin-bottom:16px;display:flex;align-items:center;gap:8px;">
+                        <i class="fa-solid fa-chart-bar" style="color:var(--azul);"></i> Por Dificuldade
+                    </h3>
+                    ${['facil','medio','dificil'].map(d => {
+                        const total = data.total_por_dificuldade?.[d] || 0;
+                        const pct = data.total_questoes ? Math.round((total/data.total_questoes)*100) : 0;
+                        const cores = { facil: '#059669', medio: '#2563EB', dificil: '#DC2626' };
+                        const nomes = { facil: 'Fácil', medio: 'Médio', dificil: 'Difícil' };
+                        return `
+                            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--cinza-claro);">
+                                <span style="font-size:14px;color:var(--texto);">${nomes[d]}</span>
+                                <div style="display:flex;align-items:center;gap:12px;">
+                                    <div style="width:120px;height:6px;background:var(--cinza-claro);border-radius:3px;overflow:hidden;">
+                                        <div style="height:100%;background:${cores[d]};border-radius:3px;width:${pct}%;"></div>
+                                    </div>
+                                    <strong style="font-size:14px;color:var(--azul-escuro);width:30px;text-align:right;">${total}</strong>
+                                </div>
+                            </div>`;
+                    }).join('')}
+                    <div style="padding-top:16px;">
+                        <h4 style="font-size:13px;font-weight:700;color:var(--cinza);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:12px;">Por Vestibular</h4>
+                        ${Object.entries(data.total_por_vestibular || {}).map(([v, t]) => `
+                            <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px;">
+                                <span>${v}</span><strong style="color:var(--azul-escuro);">${t}</strong>
+                            </div>`).join('') || '<p style="color:var(--cinza);font-size:13px;">—</p>'}
+                    </div>
+                </div>
+            </div>
+            <div style="background:var(--branco);border-radius:14px;border:var(--borda-card);box-shadow:var(--sombra-card);overflow:hidden;">
+                <div style="padding:20px 24px;border-bottom:1px solid var(--cinza-claro);">
+                    <h3 style="font-size:16px;font-weight:700;color:var(--azul-escuro);display:flex;align-items:center;gap:8px;">
+                        <i class="fa-solid fa-trophy" style="color:#DC2626;"></i> Questões Mais Erradas
+                    </h3>
+                    <p style="font-size:13px;color:var(--cinza);margin-top:4px;">Com pelo menos 2 tentativas registradas.</p>
+                </div>
+                <div style="overflow-x:auto;">
+                    <table style="width:100%;border-collapse:collapse;">
+                        <thead>
+                            <tr style="background:var(--cinza-fundo);">
+                                <th style="padding:10px 12px;text-align:left;font-size:11px;font-weight:700;color:var(--cinza);text-transform:uppercase;letter-spacing:0.5px;">ID</th>
+                                <th style="padding:10px 12px;text-align:left;font-size:11px;font-weight:700;color:var(--cinza);text-transform:uppercase;letter-spacing:0.5px;">Enunciado</th>
+                                <th style="padding:10px 12px;text-align:left;font-size:11px;font-weight:700;color:var(--cinza);text-transform:uppercase;letter-spacing:0.5px;">Assunto</th>
+                                <th style="padding:10px 12px;text-align:center;font-size:11px;font-weight:700;color:var(--cinza);text-transform:uppercase;letter-spacing:0.5px;">Taxa Acerto</th>
+                                <th style="padding:10px 12px;text-align:center;font-size:11px;font-weight:700;color:var(--cinza);text-transform:uppercase;letter-spacing:0.5px;">Tentativas</th>
+                            </tr>
+                        </thead>
+                        <tbody>${maisErradas}</tbody>
+                    </table>
+                </div>
+            </div>`;
+    } catch (err) {
+        container.innerHTML = `<div style="text-align:center;padding:40px;color:var(--cinza);">
+            <i class="fa-solid fa-triangle-exclamation"></i> Erro ao carregar estatísticas
+        </div>`;
+    }
+}
+
+// =============================================
+// FILTROS ADMIN — EVENTOS
+// =============================================
+function configurarEventosAdmin() {
+    document.getElementById('adminFiltroDisciplina').addEventListener('change', async (e) => {
+        await carregarAssuntos(e.target.value, 'adminFiltroAssunto');
+    });
+    document.getElementById('formDisciplina').addEventListener('change', async (e) => {
+        await carregarAssuntos(e.target.value, 'formAssunto');
+    });
+    document.getElementById('adminFiltroBusca').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') adminCarregarQuestoes(1);
+    });
+}
+
+function adminLimparFiltros() {
+    ['adminFiltroDisciplina', 'adminFiltroAssunto', 'adminFiltroStatus', 'adminFiltroDificuldade'].forEach(id => {
+        document.getElementById(id).value = '';
+    });
+    document.getElementById('adminFiltroBusca').value = '';
+    adminCarregarQuestoes(1);
+}
+
+// =============================================
+// TOAST
+// =============================================
+function mostrarToast(mensagem, tipo = 'sucesso') {
+    const toast = document.createElement('div');
+    toast.className = `toast ${tipo}`;
+    const icone = tipo === 'sucesso' ? 'fa-circle-check' : 'fa-circle-xmark';
+    toast.innerHTML = `<i class="fa-solid ${icone}"></i> ${mensagem}`;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 3200);
+}
+</script>
+</body>
+</html>

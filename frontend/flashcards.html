@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcards - Aprova+</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="js/guarda-estudante.js"></script>
+</head>
+
+<body>
+    <div class="dashboard">
+
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <strong>Aprova<span>+</span></strong>
+            </div>
+            <nav>
+                <a href="dashboard.html" class="menu-item"><i class="fa-solid fa-house"></i> Início</a>
+                <a href="estudar.html" class="menu-item"><i class="fa-solid fa-book-open"></i> Estudar</a>
+                <a href="diagnostico.html" class="menu-item"><i class="fa-solid fa-clipboard-check"></i> Diagnóstico</a>
+                <a href="desempenho.html" class="menu-item"><i class="fa-solid fa-chart-line"></i> Meu desempenho</a>
+                <a href="planejamento.html" class="menu-item"><i class="fa-solid fa-calendar-days"></i> Planejamento</a>
+                <a href="recomendacoes.html" class="menu-item"><i class="fa-solid fa-lightbulb"></i> Recomendações</a>
+                <a href="redacao.html" class="menu-item"><i class="fa-solid fa-pen-to-square"></i> Redação</a>
+                <a href="gamificacao.html" class="menu-item"><i class="fa-solid fa-bullseye"></i> Missões</a>
+                <a href="metodos-estudo.html" class="menu-item ativo"><i class="fa-solid fa-brain"></i> Métodos de estudo</a>
+                <a href="banco-questoes.html" class="menu-item">
+                    <i class="fa-solid fa-database"></i>
+                    Banco de Questões
+                </a>
+                <a href="duvidas.html" class="menu-item"><i class="fa-solid fa-circle-question"></i> Dúvidas</a>
+            </nav>
+            <button id="btnSair" class="btn-sair">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>&nbsp; Sair
+            </button>
+        </aside>
+
+        <main class="conteudo-dashboard">
+            <header class="topo-dashboard">
+                <div></div>
+                <div class="usuario-topo">
+                    <div class="icone-usuario"><i class="fa-solid fa-user"></i></div>
+                    <span id="nomeTopo">Estudante</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+            </header>
+
+            <section class="dashboard-principal" style="flex-direction: column; gap: 24px;">
+
+                <div class="boas-vindas" style="margin-bottom: 0;">
+                    <div>
+                        <h1><i class="fa-solid fa-layer-group" style="color: var(--azul);"></i> Flashcards</h1>
+                        <p>Crie cartões de memória e revise no momento certo com repetição espaçada.</p>
+                    </div>
+                    <div style="display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap;">
+                        <button id="btnNovoFlashcard" class="btn-primary">
+                            <i class="fa-solid fa-plus"></i> Novo flashcard
+                        </button>
+                        <button id="btnIniciarRevisao" class="btn-amarelo">
+                            <i class="fa-solid fa-rotate"></i> Revisar hoje
+                            <span id="badgeRevisar" class="badge-revisar" style="display:none;">0</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ESTATÍSTICAS -->
+                <div class="stats-flashcards" id="statsFlashcards" style="display:none;">
+                    <div class="stat-flash"><span id="totalFlash">0</span><small>Total</small></div>
+                    <div class="stat-flash"><span id="revisarHojeFlash">0</span><small>Para revisar hoje</small></div>
+                </div>
+
+                <!-- FORMULÁRIO DE NOVO FLASHCARD -->
+                <div id="formNovoFlashcard" class="form-flashcard" style="display:none;">
+                    <h3><i class="fa-solid fa-plus"></i> Novo flashcard</h3>
+                    <div class="campo-flash">
+                        <label for="frenteFlash">Frente (pergunta ou termo)</label>
+                        <textarea id="frenteFlash" rows="3" placeholder="Ex: O que é fotossíntese?" maxlength="500"></textarea>
+                    </div>
+                    <div class="campo-flash">
+                        <label for="versoFlash">Verso (resposta ou definição)</label>
+                        <textarea id="versoFlash" rows="3" placeholder="Ex: Processo pelo qual plantas convertem luz solar em energia." maxlength="500"></textarea>
+                    </div>
+                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                        <button id="btnSalvarFlash" class="btn-primary"><i class="fa-solid fa-floppy-disk"></i> Salvar</button>
+                        <button id="btnCancelarFlash" class="btn-outline">Cancelar</button>
+                    </div>
+                    <div id="erroFlash" class="msg-erro-flash" style="display:none;"></div>
+                </div>
+
+                <!-- TELA DE REVISÃO -->
+                <div id="telaRevisao" style="display:none;">
+                    <div class="revisao-cabecalho">
+                        <h3><i class="fa-solid fa-rotate"></i> Revisão de hoje</h3>
+                        <span id="revisaoProgresso">0 / 0</span>
+                    </div>
+                    <div class="flashcard-container" id="flashcardContainer">
+                        <div class="flashcard" id="flashcardAtual" onclick="virarFlashcard()">
+                            <div class="flashcard-frente" id="flashcardFrente">
+                                <span class="dica-virar"><i class="fa-solid fa-rotate-right"></i> Toque para virar</span>
+                                <p id="textoFrente">Carregando...</p>
+                            </div>
+                            <div class="flashcard-verso" id="flashcardVerso" style="display:none;">
+                                <p id="textoVerso">Verso</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="botoesAvaliacao" class="botoes-avaliacao" style="display:none;">
+                        <button class="btn-avaliacao btn-dificil" onclick="avaliarFlashcard('dificil')">
+                            <i class="fa-solid fa-face-frown"></i> Difícil<br><small>Revisar amanhã</small>
+                        </button>
+                        <button class="btn-avaliacao btn-medio" onclick="avaliarFlashcard('medio')">
+                            <i class="fa-solid fa-face-meh"></i> Médio<br><small>Em 3 dias</small>
+                        </button>
+                        <button class="btn-avaliacao btn-facil" onclick="avaliarFlashcard('facil')">
+                            <i class="fa-solid fa-face-smile"></i> Fácil<br><small>Em 7+ dias</small>
+                        </button>
+                    </div>
+                    <div id="revisaoConcluida" class="revisao-concluida" style="display:none;">
+                        <div style="font-size: 48px; margin-bottom: 12px;">🎉</div>
+                        <h3>Revisão concluída!</h3>
+                        <p id="msgRevisaoConcluida">Você revisou todos os flashcards de hoje.</p>
+                        <button class="btn-primary" onclick="fecharRevisao()">
+                            <i class="fa-solid fa-check"></i> Concluir
+                        </button>
+                    </div>
+                    <button class="btn-outline" id="btnSairRevisao" onclick="fecharRevisao()" style="margin-top:12px;">
+                        <i class="fa-solid fa-xmark"></i> Encerrar revisão
+                    </button>
+                </div>
+
+                <!-- TOAST DE XP -->
+                <div id="toastXp" class="toast-xp" style="display:none;"></div>
+
+                <!-- LISTA DE FLASHCARDS -->
+                <div id="listaFlashcards">
+                    <h3><i class="fa-solid fa-list"></i> Seus flashcards</h3>
+                    <div id="cardsFlashcards" class="cards-flash-lista">
+                        <div class="flash-loading"><i class="fa-solid fa-spinner fa-spin"></i> Carregando...</div>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <script src="js/flashcards.js"></script>
+    <script src="js/rolagem.js"></script>
+</body>
+
+</html>

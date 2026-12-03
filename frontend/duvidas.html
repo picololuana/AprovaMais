@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dúvidas | Aprova+</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        .area-duvidas {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 0 50px;
+        }
+
+        /* Banner de sucesso global */
+        .mensagem-sucesso-global {
+            background: #E8F5E9;
+            color: #2E7D32;
+            border: 1px solid #C8E6C9;
+            padding: 16px 20px;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.08);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .mensagem-sucesso-global i {
+            font-size: 18px;
+            color: #2E7D32;
+        }
+
+        /* Card Precisa de ajuda? */
+        .card-ajuda {
+            background: var(--branco);
+            border-radius: 18px;
+            padding: 28px 32px;
+            border: 1px solid var(--cinza-claro);
+            box-shadow: var(--sombra-card);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .conteudo-ajuda-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .icone-ajuda {
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
+            background: var(--azul-claro);
+            color: var(--azul);
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .conteudo-ajuda h2 {
+            color: var(--azul-escuro);
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .conteudo-ajuda p {
+            color: var(--cinza);
+            font-size: 15px;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .btn-nova-duvida {
+            background: var(--amarelo);
+            color: var(--azul-escuro);
+            border: none;
+            border-radius: 12px;
+            padding: 12px 24px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 14px rgba(255, 201, 40, 0.35);
+            white-space: nowrap;
+        }
+
+        .btn-nova-duvida:hover {
+            background: var(--amarelo-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(255, 201, 40, 0.45);
+        }
+
+        /* Formulário de nova dúvida */
+        .card-formulario-duvida {
+            background: var(--branco);
+            border-radius: 18px;
+            padding: 32px;
+            border: 1px solid var(--cinza-claro);
+            box-shadow: var(--sombra-card-hover);
+            margin-bottom: 32px;
+            animation: slideDown 0.25s ease;
+        }
+
+        .cabecalho-form-duvida {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 22px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--cinza-claro);
+        }
+
+        .cabecalho-form-duvida h3 {
+            color: var(--azul-escuro);
+            font-size: 19px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0;
+        }
+
+        .cabecalho-form-duvida h3 i {
+            color: var(--azul);
+        }
+
+        .btn-fechar-form {
+            background: transparent;
+            border: none;
+            color: var(--cinza);
+            font-size: 18px;
+            cursor: pointer;
+            padding: 6px;
+            border-radius: 8px;
+            transition: 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-fechar-form:hover {
+            color: var(--azul-escuro);
+            background: var(--azul-claro);
+        }
+
+        .campo-grupo {
+            margin-bottom: 20px;
+        }
+
+        .campo-grupo label {
+            display: block;
+            color: var(--azul-escuro);
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .campo-grupo label i {
+            color: var(--azul);
+            margin-right: 6px;
+        }
+
+        .campo-grupo label .obrigatorio {
+            color: #D32F2F;
+        }
+
+        .campo-grupo input,
+        .campo-grupo select,
+        .campo-grupo textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--cinza-claro);
+            background: var(--branco);
+            font-family: inherit;
+            font-size: 14px;
+            color: var(--texto);
+            transition: 0.2s ease;
+            outline: none;
+        }
+
+        .campo-grupo input:focus,
+        .campo-grupo select:focus,
+        .campo-grupo textarea:focus {
+            border-color: var(--azul);
+            box-shadow: 0 0 0 3px rgba(13, 71, 161, 0.12);
+        }
+
+        .campo-grupo textarea {
+            resize: vertical;
+            min-height: 140px;
+            line-height: 1.6;
+        }
+
+        .mensagem-erro-form {
+            background: #FFEBEE;
+            color: #C62828;
+            border: 1px solid #FFCDD2;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 14px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .acoes-formulario {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 24px;
+            padding-top: 18px;
+            border-top: 1px solid var(--cinza-claro);
+        }
+
+        .btn-cancelar {
+            background: transparent;
+            border: 1px solid var(--cinza-claro);
+            color: var(--cinza);
+            border-radius: 10px;
+            padding: 11px 22px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .btn-cancelar:hover {
+            background: var(--cinza-claro);
+            color: var(--azul-escuro);
+        }
+
+        .btn-enviar-duvida {
+            background: var(--azul);
+            color: var(--branco);
+            border: none;
+            border-radius: 10px;
+            padding: 11px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-enviar-duvida:hover {
+            background: var(--azul-escuro);
+            transform: translateY(-1px);
+        }
+
+        .btn-enviar-duvida:disabled {
+            background: var(--cinza-claro);
+            color: var(--cinza);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Seção Minhas dúvidas */
+        .secao-duvidas-header {
+            margin-bottom: 22px;
+            margin-top: 36px;
+        }
+
+        .secao-duvidas-header h3 {
+            color: var(--azul-escuro);
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .secao-duvidas-header p {
+            color: var(--cinza);
+            font-size: 15px;
+            margin: 0;
+        }
+
+        /* Lista e cards de dúvidas */
+        .lista-duvidas {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .card-duvida-item {
+            background: var(--branco);
+            border-radius: 18px;
+            padding: 26px 30px;
+            border: 1px solid var(--cinza-claro);
+            box-shadow: var(--sombra-card);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card-duvida-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--sombra-card-hover);
+        }
+
+        .topo-card-duvida {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .tag-disciplina {
+            background: var(--azul-claro);
+            color: var(--azul-escuro);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tag-disciplina i {
+            color: var(--azul);
+        }
+
+        .tag-status {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-pendente {
+            background: var(--amarelo-claro);
+            color: #B38600;
+            border: 1px solid #FFE799;
+        }
+
+        .status-respondida {
+            background: #E8F5E9;
+            color: #2E7D32;
+            border: 1px solid #C8E6C9;
+        }
+
+        .titulo-duvida-item {
+            color: var(--azul-escuro);
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .descricao-duvida-item {
+            color: var(--texto);
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 16px;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .meta-duvida-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            color: var(--cinza);
+            font-size: 13px;
+            font-weight: 500;
+            border-top: 1px solid var(--cinza-claro);
+            padding-top: 14px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .meta-duvida-item span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Área Pendente: Aguardando resposta */
+        .bloco-aguardando-resposta {
+            background: var(--cinza-fundo);
+            border: 1px dashed var(--cinza-claro);
+            border-radius: 12px;
+            padding: 14px 18px;
+            color: var(--cinza);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .bloco-aguardando-resposta i {
+            color: #B38600;
+        }
+
+        /* Área Respondida: Resposta do professor */
+        .area-resposta-professor {
+            background: var(--azul-muito-claro);
+            border: 1px solid var(--azul-claro);
+            border-left: 5px solid var(--azul);
+            border-radius: 14px;
+            padding: 20px 24px;
+            margin-top: 16px;
+        }
+
+        .area-resposta-professor h4 {
+            color: var(--azul-escuro);
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .area-resposta-professor h4 i {
+            color: var(--azul);
+        }
+
+        .texto-resposta-professor {
+            color: var(--texto);
+            font-size: 14.5px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-break: break-word;
+            margin-bottom: 12px;
+        }
+
+        .meta-resposta-professor {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--cinza);
+            font-size: 12.5px;
+            border-top: 1px dashed rgba(13, 71, 161, 0.15);
+            padding-top: 10px;
+        }
+
+        /* Estado Vazio */
+        .estado-vazio {
+            background: var(--branco);
+            border-radius: 18px;
+            padding: 50px 30px;
+            text-align: center;
+            border: 1px solid var(--cinza-claro);
+            box-shadow: var(--sombra-card);
+        }
+
+        .estado-vazio .icone-vazio {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            background: var(--azul-claro);
+            color: var(--azul);
+            font-size: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .estado-vazio h3 {
+            color: var(--azul-escuro);
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .estado-vazio p {
+            color: var(--cinza);
+            font-size: 15px;
+            line-height: 1.6;
+            max-width: 520px;
+            margin: 0 auto 24px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .card-ajuda {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 24px;
+            }
+
+            .btn-nova-duvida {
+                justify-content: center;
+                width: 100%;
+            }
+
+            .card-formulario-duvida {
+                padding: 20px;
+            }
+
+            .acoes-formulario {
+                flex-direction: column-reverse;
+            }
+
+            .acoes-formulario button {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .card-duvida-item {
+                padding: 20px;
+            }
+        }
+    </style>
+    <script src="js/guarda-estudante.js"></script>
+</head>
+
+<body>
+
+    <main class="pagina-desempenho">
+
+        <!-- CABEÇALHO -->
+        <header class="cabecalho-pagina">
+            <div>
+                <h1>
+                    <i class="fa-solid fa-circle-question"></i>
+                    Dúvidas
+                </h1>
+                <p>
+                    Tire suas dúvidas e acompanhe as respostas.
+                </p>
+            </div>
+            <a href="dashboard.html" class="btn-voltar" id="btnVoltar">
+                <i class="fa-solid fa-arrow-left"></i>
+                Voltar
+            </a>
+        </header>
+
+        <section class="area-duvidas">
+
+            <!-- MENSAGEM DE SUCESSO GLOBAL -->
+            <div id="mensagemSucessoGlobal" class="mensagem-sucesso-global" style="display: none;">
+                <i class="fa-solid fa-circle-check"></i>
+                <span id="textoMensagemSucesso">Dúvida enviada com sucesso!</span>
+            </div>
+
+            <!-- CARD PRECISA DE AJUDA? -->
+            <div class="card-ajuda">
+                <div class="conteudo-ajuda-wrapper">
+                    <div class="icone-ajuda">
+                        <i class="fa-solid fa-circle-question"></i>
+                    </div>
+                    <div class="conteudo-ajuda">
+                        <h2>Precisa de ajuda?</h2>
+                        <p>Envie sua dúvida e acompanhe a resposta.</p>
+                    </div>
+                </div>
+                <button type="button" class="btn-nova-duvida btn-trigger-form" id="btnAbrirFormulario">
+                    <i class="fa-solid fa-plus"></i> Nova dúvida
+                </button>
+            </div>
+
+            <!-- FORMULÁRIO DE NOVA DÚVIDA (OCULTO INICIALMENTE) -->
+            <div class="card-formulario-duvida" id="containerFormDuvida" style="display: none;">
+                <div class="cabecalho-form-duvida">
+                    <h3>
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        Nova dúvida
+                    </h3>
+                    <button type="button" class="btn-fechar-form" id="btnFecharFormulario" aria-label="Fechar formulário">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <form id="formNovaDuvida" novalidate>
+                    <div id="mensagemErroForm" class="mensagem-erro-form" style="display: none;"></div>
+
+                    <!-- 1. DISCIPLINA -->
+                    <div class="campo-grupo">
+                        <label for="selectDisciplina">
+                            <i class="fa-solid fa-book-open"></i>
+                            Disciplina <span class="obrigatorio">*</span>
+                        </label>
+                        <select id="selectDisciplina" name="disciplina_id" required>
+                            <option value="">Carregando disciplinas...</option>
+                        </select>
+                    </div>
+
+                    <!-- 2. TÍTULO DA DÚVIDA -->
+                    <div class="campo-grupo">
+                        <label for="inputTitulo">
+                            <i class="fa-solid fa-heading"></i>
+                            Título da dúvida <span class="obrigatorio">*</span>
+                        </label>
+                        <input type="text" id="inputTitulo" name="titulo" maxlength="255" placeholder="Ex.: Como resolver equação exponencial com bases diferentes?" required>
+                    </div>
+
+                    <!-- 3. DESCRIÇÃO -->
+                    <div class="campo-grupo">
+                        <label for="textareaDescricao">
+                            <i class="fa-solid fa-align-left"></i>
+                            Descrição <span class="obrigatorio">*</span>
+                        </label>
+                        <textarea id="textareaDescricao" name="descricao" rows="6" placeholder="Explique sua dúvida com o máximo de detalhes para que os professores e monitores possam te ajudar..." required></textarea>
+                    </div>
+
+                    <!-- BOTÕES -->
+                    <div class="acoes-formulario">
+                        <button type="button" class="btn-cancelar" id="btnCancelarForm">
+                            Cancelar
+                        </button>
+                        <button type="submit" class="btn-enviar-duvida" id="btnEnviarDuvida">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            Enviar dúvida
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- SEÇÃO MINHAS DÚVIDAS -->
+            <div class="secao-duvidas-header">
+                <h3>Minhas dúvidas</h3>
+                <p>Acompanhe as dúvidas que você enviou e as respostas recebidas.</p>
+            </div>
+
+            <!-- LISTAGEM DE CARDS -->
+            <div class="lista-duvidas" id="listaDuvidas" style="display: none;">
+                <!-- Cards renderizados dinamicamente pelo JavaScript -->
+            </div>
+
+            <!-- ESTADO VAZIO -->
+            <div class="estado-vazio" id="estadoVazio" style="display: none;">
+                <div class="icone-vazio">
+                    <i class="fa-solid fa-circle-question"></i>
+                </div>
+                <h3>Nenhuma dúvida ainda</h3>
+                <p>Quando precisar de ajuda, envie sua primeira dúvida.</p>
+                <button type="button" class="btn-nova-duvida btn-trigger-form">
+                    <i class="fa-solid fa-plus"></i> Nova dúvida
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/duvidas.js"></script>
+    <script src="js/rolagem.js"></script>
+</body>
+</html>

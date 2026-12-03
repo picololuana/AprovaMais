@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprova+ — Selecione seu Acesso</title>
+    <meta name="description" content="Plataforma gratuita de preparação para vestibulares. Selecione seu tipo de acesso para continuar.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        body {
+            background: #f4f6f9;
+        }
+
+        .selecao-container {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 32px 20px;
+            flex-direction: column;
+            gap: 28px;
+            background: #f4f6f9;
+        }
+
+        .selecao-header {
+            text-align: center;
+        }
+
+        .selecao-header h1 {
+            font-size: 52px;
+            font-weight: 800;
+            color: #123b70;
+            letter-spacing: -1px;
+            margin-bottom: 8px;
+        }
+
+        .selecao-header h1 span {
+            color: #f5be28;
+        }
+
+        .selecao-header p {
+            color: var(--cinza);
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .selecao-titulo {
+            text-align: center;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--azul-escuro);
+            margin-bottom: 4px;
+        }
+
+        .selecao-subtitulo {
+            text-align: center;
+            font-size: 14px;
+            color: var(--cinza);
+            margin-bottom: 0;
+        }
+
+        .cards-selecao {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            max-width: 780px;
+            width: 100%;
+        }
+
+        .card-acesso {
+            background: var(--branco);
+            border-radius: 20px;
+            border: 2px solid var(--cinza-claro);
+            padding: 40px 32px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-decoration: none;
+            color: var(--texto);
+            box-shadow: var(--sombra-card);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-acesso::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--azul);
+            transform: scaleX(0);
+            transition: transform 0.25s ease;
+            transform-origin: left;
+        }
+
+        .card-acesso:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-acesso:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(13, 71, 161, 0.15);
+            border-color: var(--azul-claro);
+        }
+
+        .card-acesso.estudante:hover::before { background: var(--azul); }
+        .card-acesso.monitor:hover::before { background: #047857; }
+
+        .card-acesso .icone-acesso {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            transition: all 0.25s ease;
+            margin-bottom: 4px;
+        }
+
+        .card-acesso.estudante .icone-acesso {
+            background: var(--azul-claro);
+            color: var(--azul-escuro);
+        }
+        .card-acesso.estudante:hover .icone-acesso {
+            background: var(--azul);
+            color: white;
+        }
+
+        .card-acesso.monitor .icone-acesso {
+            background: #dcfce7;
+            color: #047857;
+        }
+        .card-acesso.monitor:hover .icone-acesso {
+            background: #047857;
+            color: white;
+        }
+
+        .card-acesso h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--azul-escuro);
+            margin: 0;
+        }
+
+        .card-acesso p {
+            font-size: 14px;
+            color: var(--cinza);
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .badge-acesso {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 14px;
+            border-radius: 20px;
+            letter-spacing: 0.3px;
+            margin-top: 4px;
+        }
+
+        .badge-estudante { background: var(--azul-claro); color: var(--azul); }
+        .badge-monitor { background: #dcfce7; color: #047857; }
+
+        .seta-acesso {
+            font-size: 14px;
+            color: var(--cinza);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 6px;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .card-acesso:hover .seta-acesso {
+            color: var(--azul-escuro);
+        }
+        .card-acesso.monitor:hover .seta-acesso { color: #047857; }
+
+        .rodape-acesso {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .link-admin-discreto {
+            font-size: 12px;
+            color: #94a3b8;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .link-admin-discreto:hover {
+            color: #475569;
+            background: #f1f5f9;
+        }
+
+        .aviso-seguranca {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--amarelo-claro);
+            border: 1px solid var(--amarelo);
+            border-radius: 12px;
+            padding: 12px 18px;
+            max-width: 860px;
+            width: 100%;
+        }
+
+        .aviso-seguranca i {
+            color: #B38600;
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+
+        .aviso-seguranca span {
+            font-size: 13px;
+            color: #7a5800;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        @media (max-width: 720px) {
+            .cards-selecao {
+                grid-template-columns: 1fr;
+                max-width: 440px;
+            }
+            .selecao-header h1 {
+                font-size: 38px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="selecao-container">
+
+        <div class="selecao-header">
+            <h1>Aprova<span>+</span></h1>
+            <p>Plataforma gratuita de preparação para vestibulares</p>
+        </div>
+
+        <div>
+            <p class="selecao-titulo">Como você vai acessar hoje?</p>
+            <p class="selecao-subtitulo">Selecione o tipo de acesso. Suas credenciais determinarão o painel disponível.</p>
+        </div>
+
+        <div class="cards-selecao">
+
+            <!-- SOU ESTUDANTE -->
+            <a href="login.html?perfil=estudante" id="card-estudante" class="card-acesso estudante" aria-label="Sou estudante">
+                <div class="icone-acesso">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <h2>Sou estudante</h2>
+                <p>Acesse seu painel de estudos, simulados, plano diagnóstico, redações e tire suas dúvidas com monitores.</p>
+                <span class="badge-acesso badge-estudante">Área do Aluno</span>
+                <span class="seta-acesso">
+                    Entrar ou Cadastrar <i class="fa-solid fa-arrow-right"></i>
+                </span>
+            </a>
+
+            <!-- SOU MONITOR -->
+            <a href="monitor-acesso.html" id="card-monitor" class="card-acesso monitor" aria-label="Sou monitor">
+                <div class="icone-acesso">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                </div>
+                <h2>Sou monitor</h2>
+                <p>Acesse o painel pedagógico, responda dúvidas de alunos, corrija redações e gerencie sua disponibilidade.</p>
+                <span class="badge-acesso badge-monitor">Área Pedagógica</span>
+                <span class="seta-acesso">
+                    Acesso ou Solicitação <i class="fa-solid fa-arrow-right"></i>
+                </span>
+            </a>
+
+        </div>
+
+        <div class="rodape-acesso">
+            <div class="aviso-seguranca">
+                <i class="fa-solid fa-circle-info"></i>
+                <span>
+                    <strong>Ambiente Seguro:</strong> O Aprova+ valida cada sessão de usuário no servidor. Escolha o seu perfil para prosseguir.
+                </span>
+            </div>
+            <a href="login.html?perfil=admin" id="link-admin" class="link-admin-discreto" title="Acesso Administrativo">
+                <i class="fa-solid fa-shield-halved"></i> Painel Administrativo
+            </a>
+        </div>
+
+    </main>
+
+    <script src="js/rolagem.js"></script>
+</body>
+</html>

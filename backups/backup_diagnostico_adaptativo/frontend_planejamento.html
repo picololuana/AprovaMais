@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Planejamento | Aprova+</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <main class="pagina-desempenho">
+
+        <header class="cabecalho-pagina">
+
+            <div>
+                <h1>
+                    <i class="fa-solid fa-calendar-days"></i>
+                    Planejamento
+                </h1>
+
+                <p>
+                    Organize sua rotina e acompanhe suas metas de estudo.
+                </p>
+            </div>
+
+            <a href="dashboard.html" class="btn-voltar">
+                <i class="fa-solid fa-arrow-left"></i>
+                Voltar
+            </a>
+
+        </header>
+
+
+        <section class="area-desempenho">
+
+    <!-- ========================================== -->
+    <!-- PLANOS DE ESTUDOS -->
+    <!-- ========================================== -->
+
+    <div class="titulo-planos">
+
+        <div>
+            <h2>
+                <i class="fa-solid fa-calendar-check"></i>
+                Meus planos de estudos
+            </h2>
+
+            <p>
+                Acompanhe os planos que você criou.
+            </p>
+        </div>
+
+        <a href="criar-plano.html" class="btn-criar-plano">
+            <i class="fa-solid fa-plus"></i>
+            Criar novo plano
+        </a>
+
+    </div>
+
+
+    <!-- ========================================== -->
+    <!-- INDICADORES -->
+    <!-- ========================================== -->
+
+    <div class="cards-indicadores">
+
+        <div class="card-desempenho">
+            <div class="icone-desempenho">
+                <i class="fa-solid fa-clock"></i>
+            </div>
+
+            <div>
+                <span>Horas por semana</span>
+                <strong>0h</strong>
+            </div>
+        </div>
+
+
+        <div class="card-desempenho">
+            <div class="icone-desempenho">
+                <i class="fa-solid fa-book"></i>
+            </div>
+
+            <div>
+                <span>Disciplinas</span>
+                <strong>0</strong>
+            </div>
+        </div>
+
+
+        <div class="card-desempenho">
+            <div class="icone-desempenho">
+                <i class="fa-solid fa-list-check"></i>
+            </div>
+
+            <div>
+                <span>Metas ativas</span>
+                <strong>0</strong>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div id="listaPlanos">
+
+        <div class="mensagem-desempenho">
+
+            <i class="fa-solid fa-lightbulb"></i>
+
+            <div>
+
+                <h2>Carregando seus planos...</h2>
+
+                <p>
+                    Aguarde enquanto buscamos seu planejamento.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================================== -->
+    <!-- PLANEJAMENTO ADAPTATIVO -->
+    <!-- ========================================== -->
+
+    <div id="secaoAdaptativo" class="secao-adaptativo" style="display:none;">
+
+        <div class="titulo-adaptativo">
+            <div>
+                <h2>
+                    <i class="fa-solid fa-brain"></i>
+                    Recomendações Adaptativas
+                </h2>
+                <p>
+                    Prioridades de estudo baseadas no seu desempenho real.
+                </p>
+            </div>
+
+            <div id="seletorPlanoAdaptativo" class="seletor-plano-adaptativo" style="display:none;">
+                <label for="selectPlanoAdaptativo">
+                    <i class="fa-solid fa-bullseye"></i> Plano:
+                </label>
+                <select id="selectPlanoAdaptativo"></select>
+            </div>
+        </div>
+
+        <!-- RESUMO DO DESEMPENHO -->
+        <div id="resumoAdaptativo" class="cards-indicadores-adaptativo"></div>
+
+        <!-- PROPOSTA DE AJUSTE ADAPTATIVO INTEGRADO (AUTONOMIA DO ESTUDANTE) -->
+        <div id="blocoPropostaAdaptativa" style="display:none;"></div>
+
+        <!-- PRIORIDADES RECOMENDADAS -->
+        <div id="prioridadesAdaptativo" class="bloco-adaptativo">
+            <div class="topo-bloco-adaptativo">
+                <h3>
+                    <i class="fa-solid fa-ranking-star"></i>
+                    Prioridades de Estudo
+                </h3>
+                <span class="legenda-adaptativo">
+                    Assuntos ordenados por urgência de revisão
+                </span>
+            </div>
+            <div id="listaPrioridades" class="lista-prioridades"></div>
+        </div>
+
+        <!-- DISTRIBUIÇÃO DE TEMPO -->
+        <div id="distribuicaoTempo" class="bloco-adaptativo" style="display:none;">
+            <div class="topo-bloco-adaptativo">
+                <h3>
+                    <i class="fa-solid fa-clock"></i>
+                    Distribuição Semanal Sugerida
+                </h3>
+                <span id="horasTotalLabel" class="legenda-adaptativo"></span>
+            </div>
+            <div id="listaDistribuicao" class="lista-distribuicao"></div>
+        </div>
+
+        <!-- ASSUNTOS QUE PRECISAM DE REFORÇO -->
+        <div id="blocoReforco" class="bloco-adaptativo" style="display:none;">
+            <div class="topo-bloco-adaptativo reforco">
+                <h3>
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    Assuntos que Precisam de Reforço
+                </h3>
+                <span class="legenda-adaptativo">
+                    Desempenho abaixo de 60% com dados suficientes
+                </span>
+            </div>
+            <div id="listaReforco" class="lista-prioridades"></div>
+        </div>
+
+        <!-- DIAGNÓSTICO PENDENTE -->
+        <div id="blocoDiagnostico" class="bloco-adaptativo" style="display:none;">
+            <div class="topo-bloco-adaptativo diagnostico">
+                <h3>
+                    <i class="fa-solid fa-stethoscope"></i>
+                    Diagnóstico Pendente
+                </h3>
+                <span class="legenda-adaptativo">
+                    Assuntos com menos de 3 respostas
+                </span>
+            </div>
+            <div id="listaDiagnostico" class="lista-prioridades"></div>
+        </div>
+
+    </div>
+
+</section>
+
+    </main>
+
+    <script src="js/planejamento.js"></script>
+
+    <script src="js/rolagem.js"></script>
+</body>
+
+</html>

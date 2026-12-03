@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro - Aprova+</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="js/guarda-estudante.js"></script>
+</head>
+
+<body>
+    <div class="dashboard">
+
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <strong>Aprova<span>+</span></strong>
+            </div>
+            <nav>
+                <a href="dashboard.html" class="menu-item"><i class="fa-solid fa-house"></i> Início</a>
+                <a href="estudar.html" class="menu-item"><i class="fa-solid fa-book-open"></i> Estudar</a>
+                <a href="diagnostico.html" class="menu-item"><i class="fa-solid fa-clipboard-check"></i> Diagnóstico</a>
+                <a href="desempenho.html" class="menu-item"><i class="fa-solid fa-chart-line"></i> Meu desempenho</a>
+                <a href="planejamento.html" class="menu-item"><i class="fa-solid fa-calendar-days"></i> Planejamento</a>
+                <a href="recomendacoes.html" class="menu-item"><i class="fa-solid fa-lightbulb"></i> Recomendações</a>
+                <a href="redacao.html" class="menu-item"><i class="fa-solid fa-pen-to-square"></i> Redação</a>
+                <a href="gamificacao.html" class="menu-item"><i class="fa-solid fa-bullseye"></i> Missões</a>
+                <a href="metodos-estudo.html" class="menu-item ativo"><i class="fa-solid fa-brain"></i> Métodos de estudo</a>
+                <a href="jogos.html" class="menu-item"><i class="fa-solid fa-gamepad"></i> Jogos</a>
+                <a href="banco-questoes.html" class="menu-item">
+                    <i class="fa-solid fa-database"></i>
+                    Banco de Questões
+                </a>
+                <a href="duvidas.html" class="menu-item"><i class="fa-solid fa-circle-question"></i> Dúvidas</a>
+            </nav>
+            <button id="btnSair" class="btn-sair">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>&nbsp; Sair
+            </button>
+        </aside>
+
+        <main class="conteudo-dashboard">
+            <header class="topo-dashboard">
+                <div></div>
+                <div class="usuario-topo">
+                    <div class="icone-usuario"><i class="fa-solid fa-user"></i></div>
+                    <span id="nomeTopo">Estudante</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+            </header>
+
+            <section class="dashboard-principal" style="flex-direction: column; gap: 28px; max-width: 700px; margin: 0 auto; width: 100%;">
+
+                <div class="boas-vindas" style="margin-bottom: 0;">
+                    <div>
+                        <h1><i class="fa-solid fa-stopwatch" style="color: #e74c3c;"></i> Pomodoro</h1>
+                        <p>Sessões de foco com pausas programadas. Ganhe 15 XP por sessão concluída.</p>
+                    </div>
+                </div>
+
+                <!-- TIMER -->
+                <div class="card-pomodoro">
+
+                    <!-- ABAS DE MODO -->
+                    <div class="abas-pomodoro">
+                        <button class="aba-pomodoro ativa" data-modo="foco" id="abaFoco">
+                            <i class="fa-solid fa-brain"></i> Foco
+                        </button>
+                        <button class="aba-pomodoro" data-modo="pausa_curta" id="abaPausaCurta">
+                            <i class="fa-solid fa-mug-hot"></i> Pausa curta
+                        </button>
+                        <button class="aba-pomodoro" data-modo="pausa_longa" id="abaPausaLonga">
+                            <i class="fa-solid fa-couch"></i> Pausa longa
+                        </button>
+                    </div>
+
+                    <!-- CONFIGURAÇÃO DE DURAÇÃO -->
+                    <div class="config-duracao">
+                        <label for="duracaoPomodoro">Duração (minutos):</label>
+                        <select id="duracaoPomodoro" class="select-quiz">
+                            <option value="25" selected>25 min</option>
+                            <option value="35">35 min</option>
+                            <option value="45">45 min</option>
+                        </select>
+                    </div>
+
+                    <!-- DISPLAY DO TIMER -->
+                    <div class="timer-display">
+                        <div class="timer-anel">
+                            <svg viewBox="0 0 120 120" class="timer-svg">
+                                <circle cx="60" cy="60" r="54" class="timer-trilha"/>
+                                <circle cx="60" cy="60" r="54" class="timer-progresso" id="timerProgresso"/>
+                            </svg>
+                            <div class="timer-numero" id="timerNumero">25:00</div>
+                        </div>
+                    </div>
+
+                    <!-- MODO ATUAL -->
+                    <div class="timer-modo" id="timerModo">Foco</div>
+
+                    <!-- CONTROLES -->
+                    <div class="controles-pomodoro">
+                        <button id="btnIniciarPomodoro" class="btn-pomodoro-play">
+                            <i class="fa-solid fa-play"></i> Iniciar
+                        </button>
+                        <button id="btnPausarPomodoro" class="btn-pomodoro-pause" style="display:none;">
+                            <i class="fa-solid fa-pause"></i> Pausar
+                        </button>
+                        <button id="btnResetarPomodoro" class="btn-pomodoro-reset">
+                            <i class="fa-solid fa-rotate-left"></i>
+                        </button>
+                    </div>
+
+                    <!-- XP E SESSÕES DE HOJE -->
+                    <div class="info-sessoes-pomodoro">
+                        <span><i class="fa-solid fa-fire" style="color: #e74c3c;"></i> <span id="sessoesHoje">0</span> sessões hoje</span>
+                        <span><i class="fa-solid fa-star" style="color: var(--amarelo);"></i> <span id="xpHoje">0</span> XP ganho hoje</span>
+                    </div>
+
+                </div>
+
+                <!-- TOAST DE CONCLUSÃO -->
+                <div id="toastPomodoro" class="toast-xp" style="display:none;"></div>
+
+                <!-- HISTÓRICO DE SESSÕES -->
+                <div class="secao-historico-pomodoro">
+                    <h3><i class="fa-solid fa-clock-rotate-left"></i> Histórico de sessões</h3>
+                    <div id="historicoPomodoro" class="historico-lista-pomodoro">
+                        <p class="sem-sessoes">Nenhuma sessão registrada ainda.</p>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <script src="js/pomodoro.js"></script>
+    <script src="js/rolagem.js"></script>
+</body>
+
+</html>

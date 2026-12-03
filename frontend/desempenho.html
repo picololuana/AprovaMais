@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Meu Desempenho | Aprova+</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* =========================================================
+           SEÇÕES EXTRAS — MEU DESEMPENHO
+           ========================================================= */
+
+        .secao-desempenho {
+            margin-top: 32px;
+        }
+
+        .secao-titulo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .secao-titulo h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--azul-escuro);
+            margin: 0;
+        }
+
+        .secao-titulo h2 i {
+            color: var(--azul);
+            font-size: 18px;
+        }
+
+        .secao-titulo .badge-total {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--azul-claro);
+            color: var(--azul-escuro);
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 20px;
+            padding: 3px 10px;
+        }
+
+        /* =========================================================
+           CARDS DE DISCIPLINA
+           ========================================================= */
+
+        .lista-disciplinas {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .card-disciplina {
+            background: var(--branco);
+            border-radius: 16px;
+            border: 1px solid var(--cinza-claro);
+            box-shadow: var(--sombra-card);
+            overflow: hidden;
+            transition: box-shadow 0.2s ease;
+        }
+
+        .card-disciplina:hover {
+            box-shadow: var(--sombra-card-hover);
+        }
+
+        .cabecalho-disciplina {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 18px 22px 14px;
+        }
+
+        .info-disciplina {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .icone-disciplina {
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
+            background: var(--azul-claro);
+            color: var(--azul-escuro);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .nome-disciplina {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--azul-escuro);
+            margin-bottom: 4px;
+            line-height: 1.2;
+        }
+
+        .meta-disciplina {
+            font-size: 12px;
+            color: var(--cinza);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .meta-disciplina span {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .meta-disciplina .acerto-meta {
+            color: #059669;
+        }
+
+        .meta-disciplina .erro-meta {
+            color: #DC2626;
+        }
+
+        .bloco-percentual-disciplina {
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .valor-percentual-disciplina {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--azul-escuro);
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .barra-progresso-container {
+            padding: 0 22px 16px;
+        }
+
+        .barra-progresso-fundo {
+            width: 100%;
+            height: 8px;
+            background: var(--cinza-claro);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .barra-progresso-fill {
+            height: 100%;
+            border-radius: 6px;
+            transition: width 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .barra-progresso-fill.nivel-critico {
+            background: linear-gradient(90deg, #EF4444, #DC2626);
+        }
+
+        .barra-progresso-fill.nivel-reforco {
+            background: linear-gradient(90deg, #F59E0B, #D97706);
+        }
+
+        .barra-progresso-fill.nivel-desenvolvimento {
+            background: linear-gradient(90deg, var(--azul), #3B82F6);
+        }
+
+        .barra-progresso-fill.nivel-dominio {
+            background: linear-gradient(90deg, #10B981, #059669);
+        }
+
+        /* =========================================================
+           ASSUNTOS DENTRO DA DISCIPLINA
+           ========================================================= */
+
+        .lista-assuntos-disciplina {
+            background: var(--cinza-fundo);
+            border-top: 1px solid var(--cinza-claro);
+            padding: 12px 22px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .titulo-assuntos {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--cinza);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 4px;
+        }
+
+        .item-assunto {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 8px 12px;
+            background: var(--branco);
+            border: 1px solid var(--cinza-claro);
+            border-radius: 10px;
+            font-size: 13px;
+        }
+
+        .nome-assunto {
+            font-weight: 600;
+            color: var(--azul-escuro);
+            flex: 1;
+            min-width: 0;
+        }
+
+        .stats-assunto {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .percentual-assunto {
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--azul-escuro);
+            min-width: 38px;
+            text-align: right;
+        }
+
+        /* =========================================================
+           PRINCIPAL PONTO DE ATENÇÃO
+           ========================================================= */
+
+        .card-ponto-atencao {
+            background: var(--branco);
+            border-radius: 18px;
+            border: 1px solid #FECACA;
+            border-left: 5px solid #EF4444;
+            box-shadow: var(--sombra-card);
+            padding: 24px 26px;
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+        }
+
+        .icone-atencao {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: #FEF2F2;
+            color: #EF4444;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .conteudo-atencao {
+            flex: 1;
+        }
+
+        .rotulo-atencao {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #DC2626;
+            margin-bottom: 4px;
+        }
+
+        .nome-assunto-atencao {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--azul-escuro);
+            margin-bottom: 8px;
+            line-height: 1.2;
+        }
+
+        .disciplina-assunto-atencao {
+            font-size: 13px;
+            color: var(--cinza);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .stats-atencao {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .stat-atencao-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-atencao-label {
+            font-size: 11px;
+            color: var(--cinza);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-atencao-valor {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--azul-escuro);
+        }
+
+        .stat-atencao-valor.destaque-critico {
+            color: #EF4444;
+        }
+
+        .recomendacao-texto {
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-size: 14px;
+            color: #7F1D1D;
+            line-height: 1.5;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .recomendacao-texto i {
+            color: #EF4444;
+            font-size: 16px;
+            margin-top: 1px;
+            flex-shrink: 0;
+        }
+
+        .btn-estudar-assunto-atencao {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 16px;
+            padding: 10px 20px;
+            background: var(--azul);
+            color: var(--branco);
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s ease;
+        }
+
+        .btn-estudar-assunto-atencao:hover {
+            background: var(--azul-escuro);
+            transform: translateY(-1px);
+        }
+
+        /* =========================================================
+           ESTADO VAZIO / SEM DADOS
+           ========================================================= */
+
+        .estado-neutro {
+            background: var(--branco);
+            border-radius: 16px;
+            border: 1px solid var(--cinza-claro);
+            box-shadow: var(--sombra-card);
+            padding: 28px 24px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .estado-neutro > i {
+            font-size: 22px;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .estado-neutro h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--azul-escuro);
+            margin-bottom: 4px;
+        }
+
+        .estado-neutro p {
+            font-size: 14px;
+            color: var(--cinza);
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* =========================================================
+           SEÇÃO DE EVOLUÇÃO DO DESEMPENHO
+           ========================================================= */
+
+        .cabecalho-secao-evolucao {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .filtros-periodo {
+            display: inline-flex;
+            background: var(--azul-claro);
+            padding: 4px;
+            border-radius: 12px;
+            gap: 4px;
+        }
+
+        .btn-periodo {
+            border: none;
+            background: transparent;
+            color: var(--azul-escuro);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 7px 16px;
+            border-radius: 9px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-periodo:hover {
+            color: var(--azul);
+            background: rgba(255, 255, 255, 0.6);
+        }
+
+        .btn-periodo.ativo {
+            background: var(--azul);
+            color: var(--branco);
+            box-shadow: 0 2px 8px rgba(13, 71, 161, 0.25);
+        }
+
+        .card-evolucao-grafico {
+            background: var(--branco);
+            border-radius: 18px;
+            border: 1px solid var(--cinza-claro);
+            box-shadow: var(--sombra-card);
+            padding: 24px 26px;
+            margin-bottom: 20px;
+        }
+
+        .cabecalho-grafico-info {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .titulo-grafico-texto h3 {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--azul-escuro);
+            margin-bottom: 4px;
+        }
+
+        .titulo-grafico-texto p {
+            font-size: 13px;
+            color: var(--cinza);
+            margin: 0;
+        }
+
+        .legenda-grafico-evolucao {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 12px;
+            color: var(--cinza);
+            flex-wrap: wrap;
+        }
+
+        .item-legenda {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .item-legenda .ponto-legenda {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .ponto-legenda.linha-evolucao {
+            background: var(--azul);
+        }
+
+        .ponto-legenda.linha-acumulado {
+            background: #10B981;
+        }
+
+        .container-svg-grafico {
+            position: relative;
+            width: 100%;
+            height: 260px;
+            overflow: visible;
+        }
+
+        .svg-evolucao {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .criterio-agrupamento-banner {
+            margin-top: 14px;
+            padding: 10px 14px;
+            background: var(--cinza-fundo);
+            border: 1px solid var(--cinza-claro);
+            border-radius: 10px;
+            font-size: 12px;
+            color: var(--cinza);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .criterio-agrupamento-banner i {
+            color: var(--azul);
+            font-size: 14px;
+        }
+
+        /* Comparação de Blocos */
+        .card-comparacao-bloco {
+            background: var(--branco);
+            border-radius: 18px;
+            border: 1px solid var(--cinza-claro);
+            box-shadow: var(--sombra-card);
+            padding: 22px 26px;
+            margin-bottom: 20px;
+        }
+
+        .grid-comparacao-bloco {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 14px;
+        }
+
+        .lado-comparacao {
+            padding: 14px 18px;
+            border-radius: 14px;
+            background: var(--cinza-fundo);
+            border: 1px solid var(--cinza-claro);
+        }
+
+        .rotulo-lado {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--cinza);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 4px;
+        }
+
+        .valor-lado {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--azul-escuro);
+            line-height: 1.1;
+        }
+
+        .meta-lado {
+            font-size: 12px;
+            color: var(--cinza);
+            margin-top: 4px;
+        }
+
+        .centro-variacao {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 0 10px;
+        }
+
+        .badge-delta {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 15px;
+            font-weight: 800;
+            padding: 6px 14px;
+            border-radius: 20px;
+        }
+
+        .badge-delta.positivo {
+            background: #ECFDF5;
+            color: #059669;
+            border: 1px solid #A7F3D0;
+        }
+
+        .badge-delta.negativo {
+            background: #FEF2F2;
+            color: #DC2626;
+            border: 1px solid #FECACA;
+        }
+
+        .badge-delta.neutro {
+            background: #EFF6FF;
+            color: var(--azul);
+            border: 1px solid #BFDBFE;
+        }
+
+        .rotulo-delta {
+            font-size: 11px;
+            color: var(--cinza);
+            font-weight: 600;
+        }
+
+        .texto-comparacao-factual {
+            font-size: 13px;
+            color: var(--texto);
+            line-height: 1.5;
+            background: var(--cinza-fundo);
+            padding: 10px 14px;
+            border-radius: 10px;
+            border-left: 3px solid var(--azul);
+            margin: 0;
+        }
+
+        /* Destaques de Assuntos */
+        .grid-destaques-assuntos {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .coluna-destaques {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .cabecalho-coluna-destaque {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--azul-escuro);
+            padding-bottom: 4px;
+        }
+
+        .cabecalho-coluna-destaque.melhoria i {
+            color: #10B981;
+        }
+
+        .cabecalho-coluna-destaque.atencao i {
+            color: #EF4444;
+        }
+
+        .card-item-destaque {
+            background: var(--branco);
+            border: 1px solid var(--cinza-claro);
+            border-radius: 14px;
+            padding: 14px 18px;
+            box-shadow: 0 2px 10px rgba(13, 71, 161, 0.03);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .card-item-destaque:hover {
+            box-shadow: 0 4px 16px rgba(13, 71, 161, 0.08);
+            border-color: #BFDBFE;
+        }
+
+        .info-item-destaque {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .nome-item-destaque {
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--azul-escuro);
+            margin-bottom: 2px;
+        }
+
+        .meta-item-destaque {
+            font-size: 12px;
+            color: var(--cinza);
+        }
+
+        .acao-item-destaque {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .btn-praticar-mini {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--azul);
+            text-decoration: none;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: var(--azul-claro);
+            transition: all 0.2s;
+        }
+
+        .btn-praticar-mini:hover {
+            background: var(--azul);
+            color: var(--branco);
+        }
+
+        /* Tooltip SVG */
+        .tooltip-evolucao {
+            position: absolute;
+            background: var(--azul-escuro);
+            color: var(--branco);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            pointer-events: none;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+            z-index: 10;
+            white-space: nowrap;
+            transform: translate(-50%, -120%);
+            display: none;
+        }
+
+        .tooltip-evolucao strong {
+            display: block;
+            margin-bottom: 2px;
+            font-size: 13px;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .cabecalho-secao-evolucao {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .grid-comparacao-bloco {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .centro-variacao {
+                padding: 10px 0;
+            }
+
+            .grid-destaques-assuntos {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* =========================================================
+           ESTILOS DA SEÇÃO DE EVOLUÇÃO DAS REDAÇÕES
+           ========================================================= */
+
+        .grid-competencias-evolucao {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .card-comp-evolucao {
+            background: var(--branco);
+            border: 1px solid var(--cinza-claro);
+            border-radius: 14px;
+            padding: 16px 18px;
+            box-shadow: var(--sombra-card);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card-comp-evolucao:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--sombra-card-hover);
+        }
+
+        .topo-comp-evolucao {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .label-comp-evolucao {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--azul-escuro);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .badge-delta-comp {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            line-height: 1.2;
+        }
+
+        .badge-delta-comp.melhorou {
+            background: #DCFCE7;
+            color: #166534;
+        }
+
+        .badge-delta-comp.diminuiu {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+
+        .badge-delta-comp.manteve {
+            background: #F1F5F9;
+            color: #475569;
+        }
+
+        .notas-comp-evolucao {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+        }
+
+        .nota-recente-grande {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--azul-escuro);
+        }
+
+        .nota-media-pequena {
+            font-size: 12px;
+            color: var(--cinza);
+        }
+
+        .barra-comp-evolucao-bg {
+            width: 100%;
+            height: 6px;
+            background: var(--cinza-claro);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .barra-comp-evolucao-fill {
+            height: 100%;
+            border-radius: 6px;
+            transition: width 0.6s ease;
+        }
+
+        /* CARDS DE DIFICULDADES RECORRENTES */
+        .secao-dificuldades-recorrentes {
+            margin-top: 24px;
+        }
+
+        .lista-dificuldades-recorrentes {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .card-dificuldade-recorrente {
+            background: var(--branco);
+            border: 1px solid #FECACA;
+            border-left: 5px solid #DC2626;
+            border-radius: 14px;
+            padding: 20px 22px;
+            box-shadow: var(--sombra-card);
+            transition: transform 0.2s ease;
+        }
+
+        .card-dificuldade-recorrente.reforco {
+            border-color: #FEF08A;
+            border-left-color: #CA8A04;
+        }
+
+        .card-dificuldade-recorrente:hover {
+            transform: translateY(-2px);
+        }
+
+        .topo-dif-recorrente {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .badge-eixo-dif {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 8px;
+            background: #F1F5F9;
+            color: #334155;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .badge-ocorrencias-dif {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 14px;
+            background: #FEE2E2;
+            color: #991B1B;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .titulo-dif-recorrente {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--azul-escuro);
+            margin: 0 0 6px 0;
+        }
+
+        .evidencia-dif-box {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 13px;
+            color: #334155;
+            margin-bottom: 10px;
+        }
+
+        .por-que-dif {
+            font-size: 12px;
+            color: var(--cinza);
+            line-height: 1.5;
+            margin: 0 0 12px 0;
+        }
+
+        .rodape-dif-acao {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-top: 10px;
+            border-top: 1px dashed var(--cinza-claro);
+            flex-wrap: wrap;
+        }
+
+        .atividade-sugerida-texto {
+            font-size: 13px;
+            color: #166534;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-acao-dif {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--branco);
+            background: var(--azul);
+            padding: 7px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-acao-dif:hover {
+            background: var(--azul-escuro);
+            transform: translateY(-1px);
+        }
+    </style>
+    <script src="js/guarda-estudante.js"></script>
+</head>
+
+<body>
+
+    <main class="pagina-desempenho">
+
+        <header class="cabecalho-pagina">
+            <div>
+                <h1>
+                    <i class="fa-solid fa-chart-line"></i>
+                    Meu desempenho
+                </h1>
+                <p>
+                    Acompanhe sua evolução nos estudos e descubra onde focar sua atenção.
+                </p>
+            </div>
+            <a href="dashboard.html" class="btn-voltar">
+                <i class="fa-solid fa-arrow-left"></i>
+                Voltar
+            </a>
+        </header>
+
+        <section class="area-desempenho" id="areaDesempenho">
+
+            <!-- ================================================
+                 1. RESUMO GERAL (mantido da versão anterior)
+                 ================================================ -->
+
+            <div class="card-desempenho destaque">
+                <div class="icone-desempenho">
+                    <i class="fa-solid fa-bullseye"></i>
+                </div>
+                <div>
+                    <span>Seu aproveitamento geral</span>
+                    <strong id="percentual">--%</strong>
+                </div>
+            </div>
+
+            <div class="cards-indicadores">
+
+                <div class="card-desempenho">
+                    <div class="icone-desempenho">
+                        <i class="fa-solid fa-book"></i>
+                    </div>
+                    <div>
+                        <span>Questões respondidas</span>
+                        <strong id="totalQuestoes">0</strong>
+                    </div>
+                </div>
+
+                <div class="card-desempenho">
+                    <div class="icone-desempenho" style="background: #ECFDF5; color: #059669;">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <div>
+                        <span>Acertos</span>
+                        <strong id="acertos" style="color: #059669;">0</strong>
+                    </div>
+                </div>
+
+                <div class="card-desempenho">
+                    <div class="icone-desempenho" style="background: #FEF2F2; color: #DC2626;">
+                        <i class="fa-solid fa-xmark"></i>
+                    </div>
+                    <div>
+                        <span>Erros</span>
+                        <strong id="erros" style="color: #DC2626;">0</strong>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ================================================
+                 2. EVOLUÇÃO DO DESEMPENHO
+                 ================================================ -->
+
+            <div class="secao-desempenho" id="secaoEvolucao" style="display: none;">
+                <div class="cabecalho-secao-evolucao">
+                    <div class="secao-titulo" style="margin-bottom: 0;">
+                        <h2>
+                            <i class="fa-solid fa-arrow-trend-up" style="color: var(--azul);"></i>
+                            Evolução do Desempenho
+                        </h2>
+                        <span class="badge-total" id="badgePeriodoAtivo">Todo o período</span>
+                    </div>
+
+                    <!-- Seletor de Período -->
+                    <div class="filtros-periodo" role="tablist" aria-label="Filtrar por período">
+                        <button type="button" class="btn-periodo" data-periodo="7d" id="btnPeriodo7d">
+                            <i class="fa-regular fa-calendar"></i> Últimos 7 dias
+                        </button>
+                        <button type="button" class="btn-periodo" data-periodo="30d" id="btnPeriodo30d">
+                            <i class="fa-regular fa-calendar-days"></i> Últimos 30 dias
+                        </button>
+                        <button type="button" class="btn-periodo ativo" data-periodo="tudo" id="btnPeriodoTudo">
+                            <i class="fa-solid fa-infinity"></i> Todo o período
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Indicadores específicos do período selecionado -->
+                <div class="cards-indicadores" style="margin-bottom: 20px;">
+                    <div class="card-desempenho">
+                        <div class="icone-desempenho">
+                            <i class="fa-solid fa-list-check"></i>
+                        </div>
+                        <div>
+                            <span>Questões no período</span>
+                            <strong id="evolucaoTotalQuestoes">0</strong>
+                        </div>
+                    </div>
+                    <div class="card-desempenho">
+                        <div class="icone-desempenho" style="background: #ECFDF5; color: #059669;">
+                            <i class="fa-solid fa-check-double"></i>
+                        </div>
+                        <div>
+                            <span>Taxa de acertos</span>
+                            <strong id="evolucaoPercentual" style="color: #059669;">--%</strong>
+                        </div>
+                    </div>
+                    <div class="card-desempenho">
+                        <div class="icone-desempenho" style="background: var(--azul-claro); color: var(--azul-escuro);">
+                            <i class="fa-solid fa-scale-balanced"></i>
+                        </div>
+                        <div>
+                            <span>Acertos / Erros</span>
+                            <strong id="evolucaoAcertosErros" style="font-size: 18px; color: var(--azul-escuro);">0 / 0</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card com Gráfico Temporal -->
+                <div class="card-evolucao-grafico" id="cardGraficoEvolucao">
+                    <div class="cabecalho-grafico-info">
+                        <div class="titulo-grafico-texto">
+                            <h3>Aproveitamento ao longo do tempo</h3>
+                            <p id="subtituloGrafico">Curva temporal das questões respondidas no período</p>
+                        </div>
+                        <div class="legenda-grafico-evolucao" id="legendaGrafico">
+                            <div class="item-legenda">
+                                <span class="ponto-legenda linha-evolucao"></span>
+                                <span>Aproveitamento do dia</span>
+                            </div>
+                            <div class="item-legenda">
+                                <span class="ponto-legenda linha-acumulado"></span>
+                                <span>Aproveitamento acumulado</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Container SVG e Tooltip -->
+                    <div class="container-svg-grafico" id="containerSvgGrafico">
+                        <div class="tooltip-evolucao" id="tooltipEvolucao"></div>
+                        <!-- SVG injetado pelo JavaScript -->
+                    </div>
+
+                    <div class="criterio-agrupamento-banner">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span id="textoCriterioAgrupamento">
+                            <strong>Critério de agrupamento:</strong> diário. Cada ponto reflete o aproveitamento consolidado das questões resolvidas naquela data e a curva acumulada de aprendizado.
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Card de Comparação de Resultados (Primeira metade vs Segunda metade) -->
+                <div id="containerComparacaoResultados">
+                    <!-- Inserido pelo JavaScript -->
+                </div>
+
+                <!-- Destaques de Assuntos: Melhoraram vs Precisam de Atenção -->
+                <div id="containerDestaquesAssuntos">
+                    <!-- Inserido pelo JavaScript -->
+                </div>
+            </div>
+
+            <!-- ================================================
+                 2.5. EVOLUÇÃO DAS REDAÇÕES & DIFICULDADES RECORRENTES
+                 ================================================ -->
+
+            <div class="secao-desempenho" id="secaoEvolucaoRedacoes" style="display: none;">
+                <div class="cabecalho-secao-evolucao">
+                    <div class="secao-titulo" style="margin-bottom: 0;">
+                        <h2>
+                            <i class="fa-solid fa-feather-pointed" style="color: var(--azul);"></i>
+                            Evolução das Redações
+                        </h2>
+                        <span class="badge-total" id="badgeTotalRedacoesCorrigidas">0 corrigidas</span>
+                    </div>
+                </div>
+
+                <div id="containerConteudoRedacoes">
+                    <!-- Injetado dinamicamente pelo JavaScript (desempenho.js) -->
+                </div>
+            </div>
+
+            <!-- ================================================
+                 3. DESEMPENHO POR DISCIPLINA
+                 ================================================ -->
+
+            <div class="secao-desempenho" id="secaoDisciplinas" style="display: none;">
+                <div class="secao-titulo">
+                    <h2>
+                        <i class="fa-solid fa-chart-pie"></i>
+                        Desempenho por disciplina
+                    </h2>
+                    <span class="badge-total" id="badgeTotalDisciplinas">0</span>
+                </div>
+                <div class="lista-disciplinas" id="listaDisciplinas">
+                    <!-- Inserido pelo JS -->
+                </div>
+            </div>
+
+            <!-- ================================================
+                 3. PRINCIPAL PONTO DE ATENÇÃO
+                 ================================================ -->
+
+            <div class="secao-desempenho" id="secaoPontoAtencao" style="display: none;">
+                <div class="secao-titulo">
+                    <h2>
+                        <i class="fa-solid fa-triangle-exclamation" style="color: #EF4444;"></i>
+                        Seu principal ponto de atenção
+                    </h2>
+                </div>
+                <div id="cardPontoAtencao">
+                    <!-- Inserido pelo JS -->
+                </div>
+            </div>
+
+            <!-- ================================================
+                 4. MENSAGEM GENÉRICA / ESTADO INICIAL
+                 ================================================ -->
+
+            <div class="mensagem-desempenho" id="mensagemDesempenho" style="display: none;">
+                <i class="fa-solid fa-lightbulb" id="iconeMsg"></i>
+                <div>
+                    <h2 id="tituloMsg">Continue estudando!</h2>
+                    <p id="textoMsg">
+                        Responda mais questões para que o Aprova+ consiga analisar melhor seu desempenho.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/desempenho.js"></script>
+    <script src="js/rolagem.js"></script>
+</body>
+
+</html>

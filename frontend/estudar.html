@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Estudar | Aprova+</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        .banner-recomendacao-ativa {
+            background: linear-gradient(135deg, #F0F6FF 0%, #FFFFFF 100%);
+            border: 1px solid #BFDBFE;
+            border-left: 5px solid var(--azul);
+            border-radius: 16px;
+            padding: 22px 24px;
+            margin-bottom: 24px;
+            box-shadow: var(--sombra-card);
+            animation: fadeInRecomendacao 0.3s ease;
+        }
+
+        @keyframes fadeInRecomendacao {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .badge-alerta-recomendacao {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--amarelo-claro);
+            color: #B38600;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+
+        .banner-cabecalho-assunto {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+
+        .banner-assunto-titulo {
+            color: var(--azul-escuro);
+            font-size: 22px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .banner-disciplina-tag {
+            background: var(--azul-claro);
+            color: var(--azul);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .banner-texto-incentivo {
+            color: var(--cinza);
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 0 0 14px 0;
+        }
+
+        .banner-rodape-acoes {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .banner-vamos-comecar {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--azul-escuro);
+            font-weight: 600;
+            font-size: 13px;
+            background: var(--azul-claro);
+            padding: 6px 14px;
+            border-radius: 8px;
+        }
+
+        .banner-trocar-materia {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--cinza);
+            font-size: 12px;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            padding: 4px 8px;
+            transition: color 0.2s ease;
+        }
+
+        .banner-nivel-tag {
+            background: #FEF3C7;
+            color: #92400E;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .tag-dificuldade-questao {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 2px 8px;
+            border-radius: 6px;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
+        .tag-dificuldade-facil {
+            background: #ECFDF5;
+            color: #059669;
+        }
+
+        .tag-dificuldade-medio {
+            background: #EFF6FF;
+            color: #2563EB;
+        }
+
+        .tag-dificuldade-dificil {
+            background: #FEF2F2;
+            color: #DC2626;
+        }
+
+        .banner-trocar-materia:hover {
+            color: var(--azul-escuro);
+            text-decoration: underline;
+        }
+    </style>
+    <script src="js/guarda-estudante.js"></script>
+</head>
+
+<body>
+
+    <main class="pagina-estudar">
+
+        <header class="cabecalho-pagina">
+            <div>
+                <h1>
+                    <i class="fa-solid fa-book-open"></i>
+                    Estudar
+                </h1>
+                <p id="subtituloPaginaEstudar">Escolha uma matéria e comece seus estudos.</p>
+            </div>
+
+            <div class="cabecalho-acoes">
+                <button type="button" class="btn-som" id="btnSom" title="Som de comemoração ativado (clique para silenciar)" aria-label="Alternar som de comemoração">
+                    <i class="fa-solid fa-volume-high"></i>
+                    <span>Som</span>
+                </button>
+
+                <a href="dashboard.html" class="btn-voltar" id="btnVoltar">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar
+                </a>
+            </div>
+        </header>
+
+        <section class="area-estudo">
+
+            <!-- Breadcrumb de navegação entre etapas -->
+            <nav id="breadcrumb-estudo" class="breadcrumb-estudo" aria-label="Navegação de etapas" style="display: none;"></nav>
+
+            <div class="card-estudo">
+                <div class="icone-estudo" id="iconeCardEstudo">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+
+                <h2 id="tituloCardEstudo">Escolha uma disciplina</h2>
+
+                <p id="descricaoCardEstudo">
+                    Selecione uma matéria para começar a responder questões.
+                </p>
+
+                <div class="disciplinas">
+
+                    <button class="disciplina" type="button">
+                        <i class="fa-solid fa-calculator"></i>
+                        Matemática
+                    </button>
+
+                    <button class="disciplina" type="button">
+                        <i class="fa-solid fa-flask"></i>
+                        Ciências da Natureza
+                    </button>
+
+                    <button class="disciplina" type="button">
+                        <i class="fa-solid fa-book-open"></i>
+                        Linguagens
+                    </button>
+
+                    <button class="disciplina" type="button">
+                        <i class="fa-solid fa-landmark"></i>
+                        Ciências Humanas
+                    </button>
+
+                    <button class="disciplina" type="button">
+                        <i class="fa-solid fa-pen"></i>
+                        Redação
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/estudar.js"></script>
+
+    <script src="js/rolagem.js"></script>
+</body>
+
+</html>

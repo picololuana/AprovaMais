@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - Aprova+</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Guarda de Perfil: impede exibição para administradores e professores -->
+    <script src="js/guarda-estudante.js"></script>
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- MENU LATERAL -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <strong>Aprova<span>+</span></strong>
+            </div>
+
+            <nav>
+
+                <a href="#" class="menu-item ativo">
+                    <i class="fa-solid fa-house"></i>
+                    Início
+                </a>
+
+                <a href="estudar.html" class="menu-item">
+                    <i class="fa-solid fa-book-open"></i>
+                    Estudar
+                </a>
+
+                <a href="diagnostico.html" class="menu-item">
+                    <i class="fa-solid fa-clipboard-check"></i>
+                    Diagnóstico
+                </a>
+
+                <a href="desempenho.html" class="menu-item">
+                    <i class="fa-solid fa-chart-line"></i>
+                    Meu desempenho
+                </a>
+
+                <a href="planejamento.html" class="menu-item">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    Planejamento
+                </a>
+
+                <a href="recomendacoes.html" class="menu-item">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    Recomendações
+                </a>
+
+                <a href="redacao.html" class="menu-item">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    Redação
+                </a>
+
+                <a href="duvidas.html" class="menu-item">
+                    <i class="fa-solid fa-circle-question"></i>
+                    Dúvidas
+                </a>
+
+                <a href="gamificacao.html" class="menu-item">
+                    <i class="fa-solid fa-bullseye"></i>
+                    Missões
+                </a>
+
+                <a href="metodos-estudo.html" class="menu-item">
+                    <i class="fa-solid fa-brain"></i>
+                    Métodos de estudo
+                </a>
+
+                <a href="jogos.html" class="menu-item">
+                    <i class="fa-solid fa-gamepad"></i>
+                    Jogos
+                </a>
+
+                <a href="banco-questoes.html" class="menu-item">
+                    <i class="fa-solid fa-database"></i>
+                    Banco de Questões
+                </a>
+
+                <a href="#" id="btnAbrirSuporte" class="menu-item">
+                    <i class="fa-solid fa-headset"></i>
+                    Suporte & Sugestões
+                </a>
+
+            </nav>
+
+            <button id="btnSair" class="btn-sair">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                &nbsp; Sair
+            </button>
+
+        </aside>
+
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="conteudo-dashboard">
+
+            <!-- CABEÇALHO -->
+            <header class="topo-dashboard">
+
+                <div></div>
+
+                <div class="usuario-topo">
+                    <a href="gamificacao.html" id="badgeXpTopo" class="badge-xp-topo" title="Ver missões e XP">
+                        <i class="fa-solid fa-star"></i> <span id="xpTopoValor">0 XP</span>
+                    </a>
+                    <div class="icone-usuario">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <span id="nomeTopo">
+                        Estudante
+                    </span>
+
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+
+            </header>
+
+
+
+            <!-- ÁREA PRINCIPAL -->
+            <section class="dashboard-principal">
+
+                <div class="boas-vindas">
+
+                    <div>
+
+                        <h1>
+                            Olá, <span id="nomeUsuario">estudante</span>!
+                        </h1>
+
+                        <h3>
+                            Que bom ter você por aqui!
+                        </h3>
+
+                        <p>
+                            Continue firme no seu objetivo.
+                            Cada pequeno passo aproxima você do seu grande sonho!
+                        </p>
+
+                    </div>
+
+                    <div class="objetivo">
+
+                        <i class="fa-solid fa-bullseye"></i>
+
+                        <div>
+                            <small>Seu objetivo</small>
+
+                            <strong id="objetivoUsuario">
+                                ENEM
+                            </strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CARDS -->
+                <div class="cards-dashboard">
+
+                    <a href="estudar.html" class="card-dashboard">
+
+                        <div class="icone-card">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+
+                        <h2>Estudar</h2>
+
+                        <p>
+                            Acesse questões, simulados e conteúdos organizados por matéria.
+                        </p>
+
+                    </a>
+
+
+                    <a href="diagnostico.html" class="card-dashboard">
+
+                        <div class="icone-card">
+                            <i class="fa-solid fa-clipboard-check"></i>
+                        </div>
+
+                        <h2>Diagnóstico</h2>
+
+                        <p>
+                            Descubra seus pontos fortes e o que precisa melhorar.
+                        </p>
+
+                    </a>
+
+
+                    <a href="desempenho.html" class="card-dashboard">
+
+                        <div class="icone-card destaque-amarelo">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+
+                        <h2>Meu desempenho</h2>
+
+                        <p>
+                            Acompanhe sua evolução e veja seus resultados.
+                        </p>
+
+                    </a>
+
+
+                    <a href="planejamento.html" class="card-dashboard">
+
+                        <div class="icone-card">
+                            <i class="fa-solid fa-calendar-days"></i>
+                        </div>
+
+                        <h2>Planejamento</h2>
+
+                        <p>
+                            Organize seus estudos e mantenha o foco.
+                        </p>
+
+                    </a>
+
+
+                    <a href="recomendacoes.html" class="card-dashboard">
+
+                        <div class="icone-card">
+                            <i class="fa-solid fa-lightbulb"></i>
+                        </div>
+
+                        <h2>Recomendações</h2>
+
+                        <p>
+                            Receba sugestões personalizadas para o seu progresso.
+                        </p>
+
+                    </a>
+
+
+                    <a href="redacao.html" class="card-dashboard">
+
+                        <div class="icone-card">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                        </div>
+
+                        <h2>Redação</h2>
+
+                        <p>
+                            Treine e aprimore suas habilidades de escrita.
+                        </p>
+
+                    </a>
+
+
+                    <a href="duvidas.html" class="card-dashboard">
+
+                        <div class="icone-card">
+                            <i class="fa-solid fa-circle-question"></i>
+                        </div>
+
+                        <h2>Dúvidas</h2>
+
+                        <p>
+                            Tire suas dúvidas e receba ajuda quando precisar.
+                        </p>
+
+                    </a>
+
+
+                    <a href="banco-questoes.html" class="card-dashboard">
+
+                        <div class="icone-card">
+                            <i class="fa-solid fa-database"></i>
+                        </div>
+
+                        <h2>Banco de Questões</h2>
+
+                        <p>
+                            Resolva questões de ENEM e vestibulares com filtros avançados.
+                        </p>
+
+                    </a>
+
+
+                    <!-- FRASE MOTIVACIONAL -->
+                    <div class="frase">
+
+                        <span class="aspas">“</span>
+
+                        <p>
+                            O sucesso é a soma de pequenos esforços,
+                            repetidos dia após dia.
+                        </p>
+
+                        <small>
+                            Robert Collier
+                        </small>
+
+                    </div>
+
+                </div>
+                <!-- LATERAL DIREITA -->
+                <aside class="lateral-dashboard">
+
+                    <div class="resumo">
+
+                        <h2>
+                            <i class="fa-solid fa-chart-column"></i> &nbsp; Resumo da sua jornada
+                        </h2>
+
+                        <div class="resumo-item">
+
+                            <span>
+                                <i class="fa-solid fa-clipboard-list"></i>
+                            </span>
+
+                            <div>
+                                <small>Questões respondidas</small>
+                                <strong id="questoesRespondidas">0</strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="resumo-item">
+
+                            <span>
+                                <i class="fa-solid fa-calendar-check"></i>
+                            </span>
+
+                            <div>
+                                <small>Dias de estudo</small>
+                                <strong id="diasEstudo">0</strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="resumo-item">
+
+                            <span>
+                                <i class="fa-solid fa-bullseye"></i>
+                            </span>
+
+                            <div>
+                                <small>Seu objetivo</small>
+                                <strong id="objetivoResumo">ENEM</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- SEU CALENDÁRIO COM CONTAGEM REGRESSIVA -->
+                    <div class="calendario-dashboard">
+
+                        <!-- TOPO COM DATA ATUAL -->
+                        <div class="calendario-topo-data">
+                            <span id="dataAtualExtenso" class="texto-data-atual"></span>
+                            <span class="icone-calendario-marcador"><i class="fa-solid fa-chevron-down"></i></span>
+                        </div>
+
+                        <!-- CORPO DO CALENDÁRIO -->
+                        <div class="calendario-corpo">
+                            <div class="calendario-navegacao">
+                                <span id="tituloMesAno" class="calendario-titulo-mes"></span>
+                                <div class="calendario-botoes-nav">
+                                    <button type="button" id="btnMesAnterior" class="btn-mes" aria-label="Mês anterior"
+                                        title="Mês anterior">
+                                        <i class="fa-solid fa-chevron-up"></i>
+                                    </button>
+                                    <button type="button" id="btnProximoMes" class="btn-mes" aria-label="Próximo mês"
+                                        title="Próximo mês">
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="calendario-semana">
+                                <span>DOM</span>
+                                <span>SEG</span>
+                                <span>TER</span>
+                                <span>QUA</span>
+                                <span>QUI</span>
+                                <span>SEX</span>
+                                <span>SÁB</span>
+                            </div>
+
+                            <div id="gridDiasCalendario" class="calendario-grid">
+                                <!-- Dias gerados dinamicamente via JavaScript -->
+                            </div>
+                        </div>
+
+                        <!-- CONTADOR DO OBJETIVO (VESTIBULAR) -->
+                        <div id="contadorObjetivo" class="contador-objetivo">
+                            <!-- Conteúdo gerado dinamicamente via JavaScript -->
+                        </div>
+
+                    </div>
+
+                </aside>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- MODAL DE SUPORTE E SUGESTÕES DO ESTUDANTE -->
+    <div id="modalSuporteEstudante" class="modal-overlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:9999; align-items:center; justify-content:center;">
+        <div style="background:#ffffff; border-radius:16px; padding:28px; max-width:540px; width:90%; box-shadow:0 10px 30px rgba(0,0,0,0.2);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+                <h3 style="font-size:18px; font-weight:700; color:#1e293b; margin:0; display:flex; align-items:center; gap:8px;">
+                    <i class="fa-solid fa-headset" style="color:#2563eb;"></i> Enviar Reclamação ou Sugestão
+                </h3>
+                <button type="button" id="btnFecharSuporte" style="background:none; border:none; font-size:18px; color:#64748b; cursor:pointer;">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="formSuporteEstudante">
+                <div style="margin-bottom:14px;">
+                    <label style="display:block; font-size:13px; font-weight:600; color:#334155; margin-bottom:5px;">Tipo de Manifestação:</label>
+                    <select id="suporteTipo" style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:13.5px; outline:none;">
+                        <option value="sugestao">Sugestão de melhoria</option>
+                        <option value="reclamacao">Reclamação sobre conteúdo/recurso</option>
+                        <option value="duvida_tecnica">Problema técnico ou erro</option>
+                        <option value="outro">Outro assunto</option>
+                    </select>
+                </div>
+                <div style="margin-bottom:14px;">
+                    <label style="display:block; font-size:13px; font-weight:600; color:#334155; margin-bottom:5px;">Título Resumido:</label>
+                    <input type="text" id="suporteTitulo" placeholder="Ex: Sugestão para simulados ou erro na questão #12" style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:13.5px; outline:none;" required>
+                </div>
+                <div style="margin-bottom:18px;">
+                    <label style="display:block; font-size:13px; font-weight:600; color:#334155; margin-bottom:5px;">Descreva em detalhes sua mensagem:</label>
+                    <textarea id="suporteMensagem" placeholder="Escreva aqui sua manifestação para a equipe administrativa..." style="width:100%; min-height:110px; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:13.5px; outline:none; resize:vertical; font-family:inherit;" required></textarea>
+                </div>
+                <div id="suporteStatusMsg" style="font-size:13px; margin-bottom:14px; display:none;"></div>
+                <div style="display:flex; justify-content:flex-end; gap:10px;">
+                    <button type="button" id="btnCancelarSuporte" style="padding:9px 16px; border-radius:8px; border:1px solid #cbd5e1; background:#f8fafc; color:#334155; font-weight:600; cursor:pointer;">Cancelar</button>
+                    <button type="submit" id="btnEnviarSuporte" style="padding:9px 20px; border-radius:8px; border:none; background:#2563eb; color:#ffffff; font-weight:600; cursor:pointer; display:flex; align-items:center; gap:6px;">
+                        <i class="fa-solid fa-paper-plane"></i> Enviar Mensagem
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+
+    <script src="js/rolagem.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Mental - Aprova+</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+    <div class="dashboard">
+
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <strong>Aprova<span>+</span></strong>
+            </div>
+            <nav>
+                <a href="dashboard.html" class="menu-item"><i class="fa-solid fa-house"></i> Início</a>
+                <a href="estudar.html" class="menu-item"><i class="fa-solid fa-book-open"></i> Estudar</a>
+                <a href="diagnostico.html" class="menu-item"><i class="fa-solid fa-clipboard-check"></i> Diagnóstico</a>
+                <a href="desempenho.html" class="menu-item"><i class="fa-solid fa-chart-line"></i> Meu desempenho</a>
+                <a href="planejamento.html" class="menu-item"><i class="fa-solid fa-calendar-days"></i> Planejamento</a>
+                <a href="recomendacoes.html" class="menu-item"><i class="fa-solid fa-lightbulb"></i> Recomendações</a>
+                <a href="redacao.html" class="menu-item"><i class="fa-solid fa-pen-to-square"></i> Redação</a>
+                <a href="gamificacao.html" class="menu-item"><i class="fa-solid fa-bullseye"></i> Missões</a>
+                <a href="metodos-estudo.html" class="menu-item ativo"><i class="fa-solid fa-brain"></i> Métodos de estudo</a>
+                <a href="jogos.html" class="menu-item"><i class="fa-solid fa-gamepad"></i> Jogos</a>
+                <a href="banco-questoes.html" class="menu-item">
+                    <i class="fa-solid fa-database"></i>
+                    Banco de Questões
+                </a>
+                <a href="duvidas.html" class="menu-item"><i class="fa-solid fa-circle-question"></i> Dúvidas</a>
+            </nav>
+            <button id="btnSair" class="btn-sair">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>&nbsp; Sair
+            </button>
+        </aside>
+
+        <main class="conteudo-dashboard">
+            <header class="topo-dashboard">
+                <div></div>
+                <div class="usuario-topo">
+                    <div class="icone-usuario"><i class="fa-solid fa-user"></i></div>
+                    <span id="nomeTopo">Estudante</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+            </header>
+
+            <section class="dashboard-principal" style="flex-direction: column; gap: 24px;">
+
+                <div class="boas-vindas" style="margin-bottom: 0;">
+                    <div>
+                        <h1><i class="fa-solid fa-sitemap" style="color: #27ae60;"></i> Mapa Mental</h1>
+                        <p>Organize conteúdos em forma hierárquica. Seus mapas são salvos automaticamente.</p>
+                    </div>
+                    <button id="btnNovoMapa" class="btn-primary">
+                        <i class="fa-solid fa-plus"></i> Novo mapa
+                    </button>
+                </div>
+
+                <!-- EDITOR DE MAPA MENTAL -->
+                <div id="editorMapa" style="display:none;" class="editor-mapa-mental">
+                    <div class="mapa-cabecalho">
+                        <input type="text" id="tituloMapa" class="input-titulo-mapa" placeholder="Título do mapa..." maxlength="100">
+                        <div style="display:flex; gap:8px;">
+                            <button id="btnSalvarMapa" class="btn-primary btn-sm"><i class="fa-solid fa-floppy-disk"></i> Salvar</button>
+                            <button id="btnFecharEditor" class="btn-outline btn-sm"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="mapa-instrucao">
+                        <i class="fa-solid fa-circle-info"></i>
+                        Use Enter para adicionar tópico, Tab para indentar (sub-tópico), Backspace na linha vazia para remover.
+                    </div>
+
+                    <div id="areaMapa" class="area-mapa" contenteditable="true" spellcheck="false">
+                    </div>
+                </div>
+
+                <!-- LISTA DE MAPAS -->
+                <div>
+                    <h3><i class="fa-solid fa-folder-open"></i> Meus mapas</h3>
+                    <div id="listaMapa" class="lista-mapas-mentais">
+                        <p class="sem-dados-mapa">Nenhum mapa criado ainda. Clique em "Novo mapa" para começar.</p>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <script src="js/mapa-mental.js"></script>
+    <script src="js/rolagem.js"></script>
+</body>
+
+</html>

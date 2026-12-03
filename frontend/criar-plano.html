@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Criar plano | Aprova+</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="js/guarda-estudante.js"></script>
+</head>
+
+<body>
+
+    <main class="pagina-plano">
+
+        <header class="cabecalho-pagina">
+
+            <div>
+                <h1>
+                    <i class="fa-solid fa-calendar-plus"></i>
+                    Criar meu plano de estudos
+                </h1>
+
+                <p>
+                    Monte uma rotina de estudos de acordo com seus objetivos.
+                </p>
+            </div>
+
+            <a href="planejamento.html" class="btn-voltar">
+                <i class="fa-solid fa-arrow-left"></i>
+                Voltar
+            </a>
+
+        </header>
+
+
+        <section class="area-plano">
+
+            <div class="card-formulario">
+
+                <div class="titulo-formulario">
+                    <div class="icone-formulario">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+
+                    <div>
+                        <h2>Defina seu planejamento</h2>
+                        <p>
+                            Preencha as informações para organizar seus estudos.
+                        </p>
+                    </div>
+                </div>
+
+
+                <form id="formPlano">
+
+                    <div class="campo">
+                        <label for="nomePlano">
+                            <i class="fa-solid fa-pen"></i>
+                            Nome do plano de estudos
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nomePlano"
+                            maxlength="100"
+                            placeholder="Ex.: Preparação ENEM 2027"
+                            required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="horasSemana">
+                            <i class="fa-solid fa-clock"></i>
+                            Quantas horas por semana você pode estudar?
+                        </label>
+
+                        <input
+                            type="number"
+                            id="horasSemana"
+                            min="1"
+                            max="168"
+                            placeholder="Ex.: 10"
+                            required>
+                    </div>
+
+
+                    <div class="campo">
+                        <label for="dataInicio">
+                            <i class="fa-solid fa-calendar-day"></i>
+                            Data de início
+                        </label>
+
+                        <input
+                            type="date"
+                            id="dataInicio"
+                            required>
+                    </div>
+
+
+                    <div class="campo">
+                        <label for="dataFim">
+                            <i class="fa-solid fa-calendar-check"></i>
+                            Data de término
+                        </label>
+
+                        <input
+                            type="date"
+                            id="dataFim"
+                            required>
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label>
+                            <i class="fa-solid fa-book"></i>
+                            Disciplinas que deseja estudar
+                        </label>
+
+                        <div class="disciplinas-plano">
+
+                            <label class="opcao-disciplina">
+                                <input type="checkbox" value="Matemática">
+                                <span>Matemática</span>
+                            </label>
+
+                            <label class="opcao-disciplina">
+                                <input type="checkbox" value="Ciências da Natureza">
+                                <span>Ciências da Natureza</span>
+                            </label>
+
+                            <label class="opcao-disciplina">
+                                <input type="checkbox" value="Linguagens">
+                                <span>Linguagens</span>
+                            </label>
+
+                            <label class="opcao-disciplina">
+                                <input type="checkbox" value="Ciências Humanas">
+                                <span>Ciências Humanas</span>
+                            </label>
+
+                            <label class="opcao-disciplina">
+                                <input type="checkbox" value="Redação">
+                                <span>Redação</span>
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <button type="submit" class="btn-salvar-plano">
+                        <i class="fa-solid fa-check"></i>
+                        Salvar meu plano
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/criar-plano.js"></script>
+
+    <script src="js/rolagem.js"></script>
+</body>
+
+</html>
